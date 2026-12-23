@@ -162,7 +162,7 @@ export function TestimonialSection() {
 
       <ScallopEdge position="top" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div className="relative z-10 umami-container">
         {/* Top Row: Heading + Circular Prev/Next Buttons */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
           <h2 className="font-display text-white text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[660px]">
@@ -220,7 +220,7 @@ export function TestimonialSection() {
         <div className="testimonial-reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Left Scallop-Masked Portrait */}
           <div className="hidden lg:flex lg:col-span-3 justify-center">
-            <div className="w-[clamp(220px,20vw,290px)] h-[clamp(220px,20vw,290px)] scallop-mask overflow-hidden bg-white/10">
+            <div className="w-[clamp(240px,22vw,320px)] h-[clamp(240px,22vw,320px)] scallop-mask overflow-hidden bg-white/10">
               <Image
                 src={active.leftImage}
                 alt="Happy guest"
@@ -231,10 +231,10 @@ export function TestimonialSection() {
             </div>
           </div>
 
-          {/* Center White Quote Card */}
+          {/* Center White Quote Card (~480px) */}
           <div
             ref={cardRef}
-            className="lg:col-span-6 bg-white rounded-[24px] p-7 sm:p-10 shadow-xl min-h-[340px] sm:min-h-[380px] flex flex-col justify-between"
+            className="lg:col-span-6 w-full max-w-[480px] mx-auto bg-white rounded-[24px] p-7 sm:p-10 shadow-xl min-h-[380px] sm:min-h-[420px] flex flex-col justify-between"
           >
             <div>
               <svg
@@ -275,7 +275,7 @@ export function TestimonialSection() {
 
           {/* Right Scallop-Masked Portrait */}
           <div className="hidden lg:flex lg:col-span-3 justify-center">
-            <div className="w-[clamp(220px,20vw,290px)] h-[clamp(220px,20vw,290px)] scallop-mask overflow-hidden bg-white/10">
+            <div className="w-[clamp(240px,22vw,320px)] h-[clamp(240px,22vw,320px)] scallop-mask overflow-hidden bg-white/10">
               <Image
                 src={active.rightImage}
                 alt="Happy guest"

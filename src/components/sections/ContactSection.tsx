@@ -69,7 +69,7 @@ export function ContactSection() {
       ref={sectionRef}
       className="relative w-full bg-[#e2e2e2] py-[clamp(84px,8.5vw,140px)]"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="umami-container">
         <h2 className="font-display text-[#111111] text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[540px] mx-auto mb-12 sm:mb-14">
           <span className="block overflow-hidden">
             <span className="contact-line block">GATHER AROUND</span>
@@ -79,7 +79,7 @@ export function ContactSection() {
           </span>
         </h2>
 
-        <div className="contact-grid mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div className="contact-grid grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Left Photo — fluid aspect ratio */}
           <div className="contact-reveal rounded-[24px] overflow-hidden min-h-[360px] lg:min-h-[640px]">
             <Image
@@ -226,7 +226,7 @@ export function ContactSection() {
 
                 <div className="pt-2">
                   <PillButton type="submit" className="w-full h-[56px] uppercase">
-                    Book a table
+                    RESERVE A TABLE
                   </PillButton>
                 </div>
               </form>

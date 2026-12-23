@@ -102,7 +102,7 @@ export function DishesSection() {
       ref={sectionRef}
       className="relative w-full bg-[#e2e2e2] py-[clamp(84px,8.5vw,140px)]"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="umami-container">
         <h2 className="font-display text-[#111111] text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[520px] mx-auto mb-12 sm:mb-14">
           <span className="block overflow-hidden">
             <span className="dishes-line block">OUR MOST</span>
@@ -112,14 +112,14 @@ export function DishesSection() {
           </span>
         </h2>
 
-        <div className="dishes-grid mx-auto max-w-[1200px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <div className="dishes-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {DISHES.map((dish) => (
             <article
               key={dish.title}
-              className="dish-card group bg-white rounded-[24px] p-4 sm:p-5 pb-6 flex flex-col items-center text-center"
+              className="dish-card group bg-white rounded-[24px] p-4 sm:p-5 pb-7 flex flex-col items-center text-center"
             >
               {/* Dish Image + Scallop Badge (inner zoom 1.07 in 0.6s, no card lift) */}
-              <div className="relative w-full aspect-[7/5] rounded-[18px] overflow-hidden mb-5">
+              <div className="relative w-full h-[230px] sm:h-[265px] rounded-[18px] overflow-hidden mb-5">
                 <Image
                   src={dish.image}
                   alt={dish.title}
@@ -152,7 +152,7 @@ export function DishesSection() {
               </p>
 
               <div className="mt-auto">
-                <PillButton href="/reservation">Try today</PillButton>
+                <PillButton href="/contact">Try today</PillButton>
               </div>
             </article>
           ))}

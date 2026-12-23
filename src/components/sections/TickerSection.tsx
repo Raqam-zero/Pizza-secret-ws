@@ -9,7 +9,7 @@ const TICKER_ITEMS = [
   { label: "ITALIAN", image: "/images/33-image-178500.png" },
 ];
 
-const VELOCITY_PX_PER_SEC = 52;
+const VELOCITY_PX_PER_SEC = 180;
 
 function TrackBlock({ prefix }: { prefix: string }) {
   const repeated = [...TICKER_ITEMS, ...TICKER_ITEMS];
@@ -17,10 +17,10 @@ function TrackBlock({ prefix }: { prefix: string }) {
     <div className="flex items-center shrink-0">
       {repeated.map((item, idx) => (
         <div key={`${prefix}-${idx}`} className="flex items-center shrink-0">
-          <span className="font-display text-white text-[clamp(64px,8.5vw,136px)] leading-[1.05] tracking-normal px-5 sm:px-8">
+          <span className="font-display text-white text-[clamp(60px,5.6vw,106px)] leading-[1.05] tracking-normal px-5 sm:px-8">
             {item.label}
           </span>
-          <div className="w-[62px] h-[62px] sm:w-[92px] sm:h-[92px] lg:w-[104px] lg:h-[104px] rounded-full overflow-hidden shrink-0">
+          <div className="w-[64px] h-[64px] sm:w-[88px] sm:h-[88px] lg:w-[100px] lg:h-[100px] rounded-full overflow-hidden shrink-0">
             <Image
               src={item.image}
               alt={item.label}
@@ -59,7 +59,7 @@ export function TickerSection() {
   return (
     <section
       aria-label="Cuisine highlights"
-      className="relative w-full bg-[#dc1425] py-7 sm:py-9 lg:py-11 overflow-hidden select-none"
+      className="relative w-full bg-[#dc1425] py-8 sm:py-11 lg:py-12 overflow-hidden select-none"
     >
       <div ref={trackRef} className="animate-umami-marquee items-center">
         <TrackBlock prefix="a" />

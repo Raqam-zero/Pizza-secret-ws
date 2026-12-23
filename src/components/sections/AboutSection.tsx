@@ -100,7 +100,7 @@ export function AboutSection() {
       ref={sectionRef}
       className="relative w-full bg-[#e2e2e2] py-[clamp(84px,8.5vw,140px)] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 flex flex-col items-center text-center">
+      <div className="umami-container flex flex-col items-center text-center">
         {/* Heading with inline rounded food pills — line-by-line reveal */}
         <h2 className="font-display text-[#111111] text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[1100px]">
           <span className="block overflow-hidden py-1">
@@ -156,34 +156,28 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* 3 Fluid Circular Food Photos */}
-      <div className="about-circles-row relative left-1/2 -translate-x-1/2 w-full md:w-[114vw] max-w-[2200px] mt-14 sm:mt-16 px-5 md:px-0 flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-8">
-        <div className="about-circle w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[35vw] md:h-[35vw] max-w-[600px] max-h-[600px] rounded-full overflow-hidden shrink-0">
-          <Image
-            src="/images/09-main-content-9cb4af.png"
-            alt="Crispy fried chicken meal"
-            width={620}
-            height={740}
-            className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.07]"
-          />
-        </div>
-        <div className="about-circle w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[35vw] md:h-[35vw] max-w-[600px] max-h-[600px] rounded-full overflow-hidden shrink-0">
-          <Image
-            src="/images/10-main-content-c38147.jpg"
-            alt="Guest enjoying signature burger"
-            width={620}
-            height={413}
-            className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.07]"
-          />
-        </div>
-        <div className="about-circle w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[35vw] md:h-[35vw] max-w-[600px] max-h-[600px] rounded-full overflow-hidden shrink-0">
-          <Image
-            src="/images/11-main-content-31a092.jpg"
-            alt="Sharing wood-fired pizza"
-            width={620}
-            height={413}
-            className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.07]"
-          />
+      {/* Full-bleed Tall Ellipses Food Gallery (3 visible + partial 4th bleeding off edges) */}
+      <div className="about-circles-row relative w-full mt-14 sm:mt-16 overflow-x-auto no-scrollbar">
+        <div className="relative left-1/2 -translate-x-1/2 w-max px-4 flex items-center justify-center gap-5 sm:gap-7">
+          {[
+            { src: "/images/09-main-content-9cb4af.png", alt: "Crispy fried chicken meal" },
+            { src: "/images/10-main-content-c38147.jpg", alt: "Guest enjoying signature burger" },
+            { src: "/images/11-main-content-31a092.jpg", alt: "Sharing wood-fired pizza" },
+            { src: "/images/09-main-content-9cb4af.png", alt: "Freshly prepared platter" },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className="about-circle w-[260px] h-[340px] sm:w-[380px] sm:h-[490px] lg:w-[540px] lg:h-[680px] rounded-[50%] overflow-hidden shrink-0"
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                width={620}
+                height={780}
+                className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.07]"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>

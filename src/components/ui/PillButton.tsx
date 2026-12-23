@@ -42,25 +42,25 @@ export function PillButton({
 }: PillButtonProps) {
   const baseClasses =
     variant === "red"
-      ? "umami-pill-btn inline-flex items-center justify-center gap-2.5 h-[48px] sm:h-[52px] rounded-full bg-[#dc1425] text-white font-body font-semibold text-[15px] sm:text-[16px] leading-none whitespace-nowrap px-6 sm:px-7 hover:bg-[#c81121] cursor-pointer"
+      ? "umami-pill-btn inline-flex items-center justify-center gap-[10px] h-[46px] rounded-full bg-[#dc1425] text-white font-body font-semibold text-[14px] tracking-[0.03em] uppercase leading-none whitespace-nowrap px-7 hover:bg-[#c81121] cursor-pointer"
       : variant === "white"
-        ? "inline-flex items-center justify-center gap-2.5 h-[48px] sm:h-[52px] rounded-full bg-white text-[#dc1425] font-body font-semibold text-[15px] sm:text-[16px] leading-none whitespace-nowrap px-6 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:ring-2 hover:ring-white/80 active:scale-[0.98] cursor-pointer"
-        : "inline-flex items-center justify-center gap-2.5 h-[48px] sm:h-[52px] rounded-full bg-[#dc1425] border border-white/85 text-white font-body font-semibold text-[15px] sm:text-[16px] leading-none whitespace-nowrap px-6 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-[#b80f1e] active:scale-[0.98] cursor-pointer";
+        ? "inline-flex items-center justify-center gap-[10px] h-[46px] rounded-full bg-white text-[#dc1425] font-body font-semibold text-[14px] tracking-[0.03em] uppercase leading-none whitespace-nowrap px-7 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:ring-2 hover:ring-white/80 active:scale-[0.98] cursor-pointer"
+        : "inline-flex items-center justify-center gap-[10px] h-[46px] rounded-full bg-transparent border border-white/85 text-white font-body font-semibold text-[14px] tracking-[0.03em] uppercase leading-none whitespace-nowrap px-7 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-white/10 active:scale-[0.98] cursor-pointer";
 
   const content = (
     <>
-      <span className="relative overflow-hidden h-[19px] inline-flex flex-col justify-start">
-        <span className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+      <span className="relative overflow-hidden h-[18px] inline-flex flex-col justify-start">
+        <span className="leading-[18px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
           {children}
         </span>
         <span
           aria-hidden="true"
-          className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+          className="leading-[18px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
         >
           {children}
         </span>
       </span>
-      <ArrowIcon className="w-[19px] h-[14px] shrink-0 transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+      <ArrowIcon className="w-[18px] h-[13px] shrink-0 transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
     </>
   );
 

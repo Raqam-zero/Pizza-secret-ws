@@ -93,7 +93,7 @@ export function EventSection() {
     >
       <ScallopEdge position="top" />
 
-      <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="relative z-10 umami-container">
         <h2 className="font-display text-white text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[660px] mx-auto mb-12 sm:mb-14">
           <span className="block overflow-hidden">
             <span className="events-line block">ACOUSTIC EVENINGS</span>
@@ -103,7 +103,7 @@ export function EventSection() {
           </span>
         </h2>
 
-        <div className="events-list mx-auto max-w-[1200px] flex flex-col gap-5">
+        <div className="events-list flex flex-col gap-5">
           {EVENTS.map((ev) => (
             <article
               key={ev.title}

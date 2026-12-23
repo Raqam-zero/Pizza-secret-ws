@@ -133,7 +133,7 @@ export function GallerySection() {
       ref={sectionRef}
       className="relative w-full bg-[#e2e2e2] py-[clamp(84px,8.5vw,140px)] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="umami-container">
         <h2 className="font-display text-[#111111] text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[480px] mx-auto mb-14 sm:mb-16">
           <span className="block overflow-hidden">
             <span className="gallery-line block">MAKE EVERY</span>
@@ -144,7 +144,7 @@ export function GallerySection() {
         </h2>
       </div>
 
-      {/* Horizontal Draggable Tilted Strip + Floating DRAG Cursor Badge */}
+      {/* Horizontal Draggable Tilted Overlapping Strip + Floating 120px DRAG Cursor Badge */}
       <div
         ref={stripRef}
         onPointerDown={handlePointerDown}
@@ -154,16 +154,16 @@ export function GallerySection() {
           handlePointerUp();
           setCursor((c) => ({ ...c, visible: false }));
         }}
-        className="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing py-4"
+        className="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing py-8"
       >
-        {/* Floating 72px DRAG badge on desktop */}
+        {/* Floating 120px DRAG badge on desktop */}
         {cursor.visible && (
           <div
             aria-hidden="true"
             style={{
-              transform: `translate3d(${cursor.x - 36}px, ${cursor.y - 36}px, 0)`,
+              transform: `translate3d(${cursor.x - 60}px, ${cursor.y - 60}px, 0)`,
             }}
-            className="hidden lg:flex pointer-events-none absolute top-0 left-0 z-30 w-[72px] h-[72px] rounded-full bg-[#dc1425] text-white font-body font-bold text-[12px] tracking-[0.08em] items-center justify-center shadow-lg transition-transform duration-75"
+            className="hidden lg:flex pointer-events-none absolute top-0 left-0 z-30 w-[120px] h-[120px] rounded-full bg-[#dc1425] text-white font-body font-bold text-[15px] tracking-[0.08em] items-center justify-center shadow-xl transition-transform duration-75"
           >
             DRAG
           </div>
@@ -176,19 +176,21 @@ export function GallerySection() {
               ? "none"
               : "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
           }}
-          className="gallery-strip relative left-1/2 -translate-x-1/2 w-full lg:w-[116vw] max-w-[2300px] px-4 lg:px-0 grid grid-cols-2 lg:flex items-center justify-center gap-4 lg:gap-5"
+          className="gallery-strip relative left-1/2 -translate-x-1/2 w-full lg:w-max px-4 lg:px-0 grid grid-cols-2 lg:flex items-center justify-center gap-4 lg:gap-0"
         >
           {GALLERY_PHOTOS.map((photo, idx) => (
             <div
               key={idx}
               className={`gallery-card shrink-0 ${
                 idx === 4
-                  ? "col-span-2 max-w-[240px] mx-auto lg:max-w-none lg:mx-0"
+                  ? "col-span-2 max-w-[260px] mx-auto lg:max-w-none lg:mx-0"
                   : ""
-              }`}
+              } ${idx > 0 ? "lg:-ml-10" : ""}`}
             >
               <div
-                className={`group relative aspect-[3/4] lg:w-[22vw] lg:max-w-[380px] rounded-[24px] overflow-hidden shadow-md ${photo.tilt} ${photo.offset}`}
+                className={`group relative w-full h-[260px] sm:h-[340px] lg:w-[400px] xl:w-[440px] lg:h-[520px] rounded-[24px] overflow-hidden shadow-lg ${
+                  idx % 2 === 0 ? "-rotate-[5deg]" : "rotate-[5deg]"
+                } ${photo.offset}`}
               >
                 <Image
                   src={photo.src}

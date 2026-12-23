@@ -48,9 +48,9 @@ export default function PrivacyPolicyPage() {
 
       <main className="pt-[150px] sm:pt-[180px]">
         <section className="w-full pb-[110px] sm:pb-[140px]">
-          <div className="mx-auto max-w-[820px] px-5 sm:px-[30px]">
+          <div className="mx-auto max-w-[785px] px-5">
             <div className="text-center mb-14">
-              <h1 className="font-display text-[#111111] text-[46px] sm:text-[64px] lg:text-[80px] leading-[1.1] uppercase mb-3">
+              <h1 className="font-display text-[#111111] text-[46px] sm:text-[62px] lg:text-[72px] leading-[1.08] uppercase mb-3">
                 PRIVACY POLICY
               </h1>
               <p className="font-body text-[#414141] text-[16px]">
@@ -61,10 +61,10 @@ export default function PrivacyPolicyPage() {
             <div className="flex flex-col gap-8">
               {SECTIONS.map((s) => (
                 <div key={s.heading}>
-                  <h5 className="font-display text-[#111111] text-[22px] sm:text-[24px] leading-[1.2] mb-2">
+                  <h5 className="font-display text-[#111111] text-[24px] sm:text-[26px] leading-[1.2] mb-2">
                     {s.heading}
                   </h5>
-                  <p className="font-body text-[#414141] text-[16px] leading-[1.65]">
+                  <p className="font-body text-[#414141] text-[18px] sm:text-[19px] leading-[1.65]">
                     {s.body}
                   </p>
                 </div>

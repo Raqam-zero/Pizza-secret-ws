@@ -16,14 +16,14 @@ export default function ReservationPage() {
 
       <main className="pt-[150px] sm:pt-[180px]">
         <section className="w-full pb-[110px] sm:pb-[140px]">
-          <div className="mx-auto max-w-[1380px] px-5 sm:px-[30px]">
-            <h1 className="font-display text-[#111111] text-center text-[46px] sm:text-[64px] lg:text-[80px] leading-[1.1] tracking-[0.02em] uppercase max-w-[680px] mx-auto mb-14">
+          <div className="umami-container">
+            <h1 className="font-display text-[#111111] text-center text-[46px] sm:text-[62px] lg:text-[72px] leading-[1.08] tracking-[0.02em] uppercase max-w-[680px] mx-auto mb-14">
               RESERVE YOUR SEAT TODAY
             </h1>
 
-            <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
               {/* Left Photo with Welcome Offer Card */}
-              <div className="relative rounded-[24px] overflow-hidden min-h-[460px] lg:min-h-[800px]">
+              <div className="relative rounded-[24px] overflow-hidden h-[480px] sm:h-[620px] lg:h-[760px]">
                 <Image
                   src="/images/subpages2/r-02-083ef1.png"
                   alt="Guest enjoying Umami burger"

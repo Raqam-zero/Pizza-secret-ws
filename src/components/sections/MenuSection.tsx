@@ -75,7 +75,7 @@ export function MenuSection() {
     >
       <ScallopEdge position="top" />
 
-      <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="relative z-10 umami-container">
         <h2 className="font-display text-white text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[780px] mx-auto mb-12 sm:mb-14">
           <span className="block overflow-hidden">
             <span className="menu-line block">TASTE WHAT EVERYONE’S</span>
@@ -85,9 +85,9 @@ export function MenuSection() {
           </span>
         </h2>
 
-        <div className="menu-grid mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-stretch">
+        <div className="menu-grid grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-stretch">
           {/* Left Food Photo */}
-          <div className="menu-card-reveal lg:col-span-6 rounded-[24px] overflow-hidden min-h-[340px] sm:min-h-[440px] lg:min-h-[580px]">
+          <div className="menu-card-reveal lg:col-span-6 rounded-[24px] overflow-hidden min-h-[340px] sm:min-h-[440px] lg:min-h-[560px]">
             <Image
               src="/images/12-food-image-43f706.png"
               alt="Friends sharing signature burgers and fries"
@@ -98,13 +98,13 @@ export function MenuSection() {
           </div>
 
           {/* Right White Signature Items Panel (tightly hugging / slightly overlapping photo) */}
-          <div className="menu-card-reveal lg:col-span-6 lg:-ml-3 relative z-10 bg-white rounded-[24px] p-6 sm:p-8 lg:p-9 shadow-md flex flex-col justify-between">
+          <div className="menu-card-reveal lg:col-span-6 lg:-ml-3 relative z-10 bg-white rounded-[24px] p-6 sm:p-8 shadow-md flex flex-col justify-between">
             <div>
-              <h4 className="font-display text-[#111111] text-[26px] sm:text-[32px] leading-[1.12] tracking-[0.02em] mb-5 sm:mb-6">
+              <h4 className="font-display text-[#111111] text-[26px] sm:text-[32px] leading-[1.12] tracking-[0.02em] mb-5">
                 OUR SIGNATURE ITEMS
               </h4>
 
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-[6px]">
                 {SIGNATURE_ITEMS.map((item, idx) => {
                   const isActive = idx === activeIndex;
                   return (
@@ -112,7 +112,7 @@ export function MenuSection() {
                       key={item.name}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      className={`w-full h-[60px] sm:h-[64px] flex items-center justify-between px-4 sm:px-6 rounded-[12px] border text-left cursor-pointer ${
+                      className={`w-full h-[64px] sm:h-[72px] flex items-center justify-between px-4 sm:px-6 rounded-[12px] border text-left cursor-pointer ${
                         isActive
                           ? "border-[#dc1425] text-[#dc1425]"
                           : "border-[#111111]/15 bg-white text-[#111111]"
@@ -130,8 +130,8 @@ export function MenuSection() {
               </div>
             </div>
 
-            <div className="mt-6">
-              <PillButton href="/reservation" className="w-full h-[54px]">
+            <div className="mt-7">
+              <PillButton href="/contact" className="w-full h-[54px]">
                 Reserve a Table
               </PillButton>
             </div>

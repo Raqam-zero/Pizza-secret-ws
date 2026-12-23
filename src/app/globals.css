@@ -51,16 +51,33 @@
   font-family: var(--font-fragment-mono), "Fragment Mono", monospace;
 }
 
+.umami-container {
+  width: 100%;
+  max-width: 1210px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 640px) {
+  .umami-container {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
 /* Unified Pill Button: outline reveal + text roll + arrow shift without layout shift */
 .umami-pill-btn {
-  box-shadow: 0 3px 0 #111111, inset 0 0 0 1px transparent;
+  box-shadow: 0 3px 0 #111111, inset 0 0 0 1.5px transparent;
   transition: box-shadow 0.35s var(--motion-ease),
     background-color 0.35s var(--motion-ease),
+    border-color 0.35s var(--motion-ease),
     transform 0.2s var(--motion-ease);
 }
 
 .umami-pill-btn:hover {
-  box-shadow: 0 3px 0 #111111, inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 3px 0 #111111, inset 0 0 0 1.5px rgba(255, 255, 255, 0.92);
 }
 
 .umami-pill-btn:active {

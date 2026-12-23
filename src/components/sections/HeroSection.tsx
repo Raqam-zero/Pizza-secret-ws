@@ -37,30 +37,30 @@ export function HeroSection() {
         }
       );
 
-      // Headline lines rise inside overflow-hidden wrappers
+      // Headline lines rise inside overflow-hidden wrappers (fast stagger)
       gsap.fromTo(
         ".hero-line",
         { yPercent: 100, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: MOTION.duration.heading,
-          stagger: MOTION.stagger.lines,
+          duration: 0.55,
+          stagger: 0.04,
           ease: MOTION.ease.out,
           clearProps: "transform",
         }
       );
 
-      // Opentable badge & flanking bottom metadata fade-up (no overshoot)
+      // Opentable badge & flanking bottom metadata fade-up together quickly
       gsap.fromTo(
         ".hero-fade-up",
-        { opacity: 0, y: 20 },
+        { opacity: 0, y: 16 },
         {
           opacity: 1,
           y: 0,
-          duration: MOTION.duration.body,
-          stagger: 0.08,
-          delay: 0.15,
+          duration: 0.5,
+          stagger: 0.03,
+          delay: 0.05,
           ease: MOTION.ease.out,
           clearProps: "transform",
         }
@@ -83,7 +83,7 @@ export function HeroSection() {
           alt="Artisan pepperoni pizza slice being lifted"
           fill
           priority
-          className="object-cover object-top"
+          className="object-cover object-[50%_38%]"
         />
         <div
           aria-hidden="true"
@@ -92,14 +92,14 @@ export function HeroSection() {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8 flex flex-col items-center">
-        {/* 10-Lobed Yellow Opentable Badge — fluid on short laptops */}
-        <div className="hero-fade-up relative z-20 w-[132px] h-[132px] sm:w-[clamp(132px,17vh,172px)] sm:h-[clamp(132px,17vh,172px)] flex flex-col items-center justify-center -mb-2 sm:-mb-3">
+      <div className="relative z-10 umami-container flex flex-col items-center">
+        {/* 10-Lobed Yellow Opentable Badge (~145px centered) */}
+        <div className="hero-fade-up relative z-20 mx-auto w-[132px] h-[132px] sm:w-[145px] sm:h-[145px] flex flex-col items-center justify-center -mb-2 sm:-mb-3">
           <Image
             src="/images/05-bg-shape-f85548.svg"
             alt=""
-            width={172}
-            height={172}
+            width={145}
+            height={145}
             unoptimized
             priority
             className="absolute inset-0 w-full h-full object-contain"
@@ -112,7 +112,7 @@ export function HeroSection() {
               <StarIcon />
               <StarIcon />
             </div>
-            <p className="font-body font-bold text-[12px] sm:text-[14px] leading-[1.2] text-[#111111]">
+            <p className="font-body font-bold text-[11px] sm:text-[13px] leading-[1.2] text-[#111111]">
               4.9 + Reviews
               <br />
               on Opentable
@@ -121,29 +121,29 @@ export function HeroSection() {
         </div>
 
         {/* Heading Block + Bottom Metadata */}
-        <div className="relative w-full max-w-[1320px] flex flex-col items-center text-center">
-          <div className="relative w-full max-w-[780px] flex flex-col items-center">
-            {/* Left Chef Hat Doodle */}
-            <div className="hidden md:block absolute -left-4 lg:-left-10 -top-10 lg:-top-14 animate-doodle-pulse pointer-events-none">
+        <div className="relative w-full flex flex-col items-center text-center">
+          <div className="relative w-full max-w-[740px] flex flex-col items-center">
+            {/* Left Chef Hat Doodle — moved inward */}
+            <div className="hidden md:block absolute left-2 lg:left-6 -top-10 lg:-top-12 animate-doodle-pulse pointer-events-none">
               <Image
                 src="/images/02-icon-01-dbc41d.svg"
                 alt=""
-                width={90}
-                height={84}
+                width={82}
+                height={76}
                 unoptimized
-                className="w-[68px] lg:w-[90px] h-auto"
+                className="w-[64px] lg:w-[82px] h-auto"
               />
             </div>
 
-            {/* Right Burger Doodle */}
-            <div className="hidden md:block absolute -right-4 lg:-right-8 -top-8 lg:-top-12 animate-doodle-pulse-delayed pointer-events-none">
+            {/* Right Burger Doodle — moved inward */}
+            <div className="hidden md:block absolute right-2 lg:right-8 -top-8 lg:-top-10 animate-doodle-pulse-delayed pointer-events-none">
               <Image
                 src="/images/03-icon-02-58599e.svg"
                 alt=""
-                width={61}
-                height={62}
+                width={56}
+                height={57}
                 unoptimized
-                className="w-[48px] lg:w-[61px] h-auto"
+                className="w-[46px] lg:w-[56px] h-auto"
               />
             </div>
 

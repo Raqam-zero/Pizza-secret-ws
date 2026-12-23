@@ -1,17 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Header } from "@/components/sections/Header";
 import { TickerSection } from "@/components/sections/TickerSection";
 import { Footer } from "@/components/sections/Footer";
 import { ScallopEdge } from "@/components/ui/ScallopEdge";
 import { PillButton } from "@/components/ui/PillButton";
-import { MOTION } from "@/lib/motion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useScrollReveal } from "@/lib/useReveal";
 
 const REASONS = [
   {
@@ -26,7 +22,7 @@ const REASONS = [
   },
   {
     title: "FRESH & FINEST INGREDIENTS",
-    desc: "Locally sourced produce and hand-picked spices in every dish.",
+    desc: "Carefully selected seasonal ingredients served with exceptional freshness.",
     icon: "/images/subpages/sub-10-3f45bf.svg",
   },
 ];
@@ -46,7 +42,7 @@ const TEAM = [
   },
   {
     name: "ETHAN WALKER",
-    role: "General Manager",
+    role: "Guest Experience Manager",
     photo: "/images/subpages/sub-16-14fdbc.jpg",
     signature: "/images/subpages/sub-17-fee747.svg",
   },
@@ -75,29 +71,7 @@ export default function AboutPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".about-page-reveal").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 36 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: MOTION.duration.base,
-            ease: MOTION.ease.out,
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 86%",
-              toggleActions: MOTION.scrollTrigger.toggleActions,
-            },
-          }
-        );
-      });
-    }, pageRef);
-    return () => ctx.revert();
-  }, []);
+  useScrollReveal(pageRef, ".about-page-reveal", { y: 24, stagger: 0.08 });
 
   return (
     <div ref={pageRef} className="relative min-h-screen w-full overflow-x-hidden bg-[#e2e2e2]">
@@ -114,7 +88,7 @@ export default function AboutPage() {
             className="object-cover object-center"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
-          <h1 className="relative z-10 font-display text-[#ffefcb] text-[56px] md:text-[96px] lg:text-[140px] leading-[1.08] uppercase text-center px-5">
+          <h1 className="relative z-10 font-display text-white/95 text-[56px] md:text-[96px] lg:text-[140px] leading-[1.08] uppercase text-center px-5">
             ABOUT US
           </h1>
           <ScallopEdge position="bottom" />
@@ -122,7 +96,7 @@ export default function AboutPage() {
 
         {/* 2. Our Story Section */}
         <section className="w-full py-[90px] sm:py-[130px]">
-          <div className="mx-auto max-w-[1380px] px-5 sm:px-[30px]">
+          <div className="umami-container">
             <div className="about-page-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Oval Pill */}
               <div className="lg:col-span-4">
@@ -203,23 +177,21 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 3. Why Guests Choose Our Table */}
-        <section className="relative w-full bg-[#005416] py-[110px] sm:py-[130px] overflow-hidden">
-          <ScallopEdge position="top" />
-
-          <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-[30px]">
+        {/* 3. Why Guests Choose Our Table — straight edges, white cards */}
+        <section className="relative w-full bg-[#005416] py-[100px] sm:py-[130px] overflow-hidden">
+          <div className="relative z-10 umami-container">
             <div className="about-page-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
-              <h2 className="font-display text-white text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[540px]">
+              <h2 className="font-display text-white text-[42px] lg:text-[62px] leading-[1.12] tracking-[0.02em] uppercase max-w-[540px]">
                 WHY GUESTS CHOOSE OUR TABLE
               </h2>
-              <PillButton href="/#contact">Reserve a Table</PillButton>
+              <PillButton href="/contact">Reserve a Table</PillButton>
             </div>
 
             <div className="about-page-reveal grid grid-cols-1 md:grid-cols-3 gap-6">
               {REASONS.map((r) => (
                 <div
                   key={r.title}
-                  className="bg-white/65 rounded-[24px] p-8 sm:p-10 flex flex-col items-center text-center"
+                  className="bg-white rounded-[28px] min-h-[305px] p-8 sm:p-10 flex flex-col items-center justify-center text-center"
                 >
                   <div className="relative w-[126px] h-[132px] flex items-center justify-center mb-6">
                     <Image
@@ -242,21 +214,19 @@ export default function AboutPage() {
                   <h3 className="font-display text-[#111111] text-[24px] leading-[1.2] tracking-[0.02em] mb-3">
                     {r.title}
                   </h3>
-                  <p className="font-body text-[#111111]/80 text-[16px] leading-[1.55] max-w-[300px]">
+                  <p className="font-body text-[#414141] text-[16px] leading-[1.55] max-w-[300px]">
                     {r.desc}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-
-          <ScallopEdge position="bottom" />
         </section>
 
         {/* 4. Meet The People Behind The Experience */}
         <section className="w-full py-[110px] sm:py-[130px]">
-          <div className="mx-auto max-w-[1380px] px-5 sm:px-[30px]">
-            <h2 className="about-page-reveal font-display text-[#111111] text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[680px] mx-auto mb-16">
+          <div className="umami-container">
+            <h2 className="about-page-reveal font-display text-[#111111] text-center text-[42px] lg:text-[62px] leading-[1.12] tracking-[0.02em] uppercase max-w-[680px] mx-auto mb-16">
               MEET THE PEOPLE BEHIND THE EXPERIENCE
             </h2>
 
@@ -303,16 +273,16 @@ export default function AboutPage() {
           />
           <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
           <div className="relative z-10 text-center px-5 flex flex-col items-center gap-6">
-            <h2 className="font-display text-white text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase">
+            <h2 className="font-display text-white text-[42px] lg:text-[62px] leading-[1.12] tracking-[0.02em] uppercase">
               MAKE A RESERVATION
             </h2>
-            <PillButton href="/#contact">Book Now</PillButton>
+            <PillButton href="/contact">Book Now</PillButton>
           </div>
         </section>
 
         {/* 6. FAQ Section */}
         <section className="w-full py-[110px] sm:py-[130px]">
-          <div className="mx-auto max-w-[1380px] px-5 sm:px-[30px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="umami-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="about-page-reveal lg:col-span-5 rounded-[24px] overflow-hidden aspect-[651/789]">
               <Image
                 src="/images/subpages/sub-19-97eaa6.png"

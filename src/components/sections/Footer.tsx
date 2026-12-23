@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PillButton } from "@/components/ui/PillButton";
-import { MOTION, prefersReducedMotion } from "@/lib/motion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useScrollReveal } from "@/lib/useReveal";
 
 function NorthEastArrow() {
   return (
@@ -27,49 +23,7 @@ export function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  useEffect(() => {
-    if (prefersReducedMotion() || !footerRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".footer-col",
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: MOTION.duration.body,
-          stagger: 0.08,
-          ease: MOTION.ease.out,
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: "top 88%",
-            toggleActions: MOTION.scrollTrigger.toggleActions,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".footer-logo-reveal",
-        { opacity: 0, y: 32 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: MOTION.duration.heading,
-          delay: 0.15,
-          ease: MOTION.ease.out,
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: "top 85%",
-            toggleActions: MOTION.scrollTrigger.toggleActions,
-          },
-        }
-      );
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, []);
+  useScrollReveal(footerRef, ".footer-col, .footer-logo-reveal", { y: 24, stagger: 0.08 });
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,9 +38,9 @@ export function Footer() {
       ref={footerRef}
       className="relative w-full bg-[#111111] text-white pt-[clamp(64px,6vw,96px)] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="umami-container">
         {/* Top 4-Column Grid */}
-        <div className="mx-auto max-w-[1200px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-8">
           {/* COMPANY */}
           <div className="footer-col lg:col-span-2">
             <h4 className="font-display text-white text-[22px] sm:text-[26px] leading-[1.6] uppercase mb-3">
@@ -181,7 +135,7 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="info@yourmail.com"
-                  className="w-full h-[54px] px-4 rounded-[12px] border border-white/15 bg-transparent font-body text-[15px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#dc1425] transition-colors"
+                  className="w-full max-w-[350px] h-[62px] px-4 rounded-[12px] border border-white/15 bg-transparent font-body text-[15px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#dc1425] transition-colors"
                 />
               </div>
               {subscribed ? (
@@ -202,29 +156,29 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Giant UMAMI Watermark Logo */}
-        <div className="footer-logo-reveal mx-auto max-w-[1200px] pt-2 pb-0 flex justify-center">
+        {/* Giant UMAMI Watermark Logo — grey-white & clipped at bottom by green bar */}
+        <div className="footer-logo-reveal pt-4 pb-0 flex justify-center overflow-hidden">
           <Image
             src="/images/35-logo-image-3135b8.svg"
             alt="UMAMI"
             width={955}
             height={297}
             unoptimized
-            className="w-full max-w-[860px] h-auto select-none translate-y-2"
+            className="w-full max-w-[920px] h-auto select-none opacity-75 brightness-90 translate-y-6 sm:translate-y-10"
           />
         </div>
       </div>
 
       {/* Bottom Green Copyright Bar */}
-      <div className="relative z-10 w-full bg-[#005416] py-4 px-5 sm:px-8">
-        <div className="mx-auto max-w-[1200px] flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-[13px] sm:text-[14px] text-white/90">
+      <div className="relative z-10 w-full bg-[#005416] py-4">
+        <div className="umami-container flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-[13px] sm:text-[14px] text-white/90">
           <span>© Umami - 2027</span>
           <div className="flex items-center gap-6">
             <Link href="/legal/privacy-policy" className="hover:underline">
               Privacy policy
             </Link>
             <Link href="/legal/terms-conditions" className="hover:underline">
-              Terms &amp; Condition
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>

@@ -58,7 +58,7 @@ export default function EventPage() {
             className="object-cover object-center"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
-          <h1 className="relative z-10 font-display text-[#ffefcb] text-[56px] md:text-[96px] lg:text-[140px] leading-[1.08] uppercase text-center px-5">
+          <h1 className="relative z-10 font-display text-white/95 text-[56px] md:text-[96px] lg:text-[140px] leading-[1.08] uppercase text-center px-5">
             OUR EVENTS
           </h1>
           <ScallopEdge position="bottom" />
@@ -66,19 +66,19 @@ export default function EventPage() {
 
         {/* 2. Events 2x2 Grid */}
         <section className="w-full py-[100px] sm:py-[130px]">
-          <div className="mx-auto max-w-[1380px] px-5 sm:px-[30px]">
-            <h2 className="font-display text-[#111111] text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[660px] mx-auto mb-14">
+          <div className="umami-container">
+            <h2 className="font-display text-[#111111] text-center text-[42px] lg:text-[62px] leading-[1.12] tracking-[0.02em] uppercase max-w-[660px] mx-auto mb-14">
               ACOUSTIC EVENINGS OVER DINNER
             </h2>
 
-            <div className="mx-auto max-w-[1320px] grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {EVENTS.map((ev) => (
                 <article
                   key={ev.title}
                   className="bg-white rounded-[24px] p-5 sm:p-6 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div>
-                    {/* Top Image + Red Date Square */}
+                    {/* Top Image + Solid Red Date Square */}
                     <div className="relative w-full aspect-[618/421] rounded-[18px] overflow-hidden mb-6">
                       <Image
                         src={ev.image}
@@ -87,7 +87,7 @@ export default function EventPage() {
                         height={421}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute bottom-3 left-3 w-[104px] h-[104px] rounded-[12px] bg-[#eb4d55] text-white flex flex-col items-center justify-center shadow-md">
+                      <div className="absolute bottom-3 left-3 w-[104px] h-[104px] rounded-[12px] bg-[#dc1425] text-white flex flex-col items-center justify-center shadow-md">
                         <span className="font-display text-[44px] leading-none">
                           {ev.day}
                         </span>
