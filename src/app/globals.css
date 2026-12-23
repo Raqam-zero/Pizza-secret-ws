@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --color-red: #dc1425;
+  --color-orange: #f9a11b;
+  --color-yellow: #ffdf77;
+  --color-cream: #ffefcb;
+  --color-warm-white: #fff4e6;
+  --color-white: #ffffff;
+  --color-black: #111111;
+  --color-muted: #414141;
+  --color-silver: #c0c0c0;
+  --color-green: #005416;
+  --color-bg: #e2e2e2;
+  --color-coral: #ff7480;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-black);
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-black);
+    font-family: var(--font-nunito), "Nunito", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-ranchers), "Ranchers", sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-nunito), "Nunito", sans-serif;
+}
+
+.font-mono-accent {
+  font-family: var(--font-fragment-mono), "Fragment Mono", monospace;
+}
+
+/* Hard bottom shadow pill buttons matching reference */
+.umami-pill-btn {
+  box-shadow: 0 3px 0 #111111;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.umami-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #111111;
+}
+
+.umami-pill-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #111111;
+}
+
+/* Scallop mask for testimonial portraits */
+.scallop-mask {
+  -webkit-mask-image: url("/images/05-bg-shape-f85548.svg");
+  mask-image: url("/images/05-bg-shape-f85548.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Infinite ticker marquee */
+@keyframes umami-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-umami-marquee {
+  display: flex;
+  width: max-content;
+  animation: umami-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-umami-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle doodle pulse in hero */
+@keyframes doodle-pulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.11) rotate(3deg);
+  }
+}
+
+.animate-doodle-pulse {
+  animation: doodle-pulse 3.6s ease-in-out infinite;
+}
+
+.animate-doodle-pulse-delayed {
+  animation: doodle-pulse 3.6s ease-in-out 1.8s infinite;
+}
