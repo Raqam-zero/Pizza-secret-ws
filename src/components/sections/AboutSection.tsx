@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PillButton } from "@/components/ui/PillButton";
-import { MOTION } from "@/lib/motion";
+import { MOTION, prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,15 +31,36 @@ export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
+        ".about-line",
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: MOTION.duration.heading,
+          stagger: MOTION.stagger.lines,
+          ease: MOTION.ease.out,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: MOTION.scrollTrigger.start,
+            toggleActions: MOTION.scrollTrigger.toggleActions,
+          },
+        }
+      );
+
+      gsap.fromTo(
         ".about-reveal",
-        { opacity: 0, y: 36 },
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
           y: 0,
-          duration: MOTION.duration.base,
+          duration: MOTION.duration.body,
           stagger: 0.1,
+          delay: 0.15,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
@@ -52,18 +73,18 @@ export function AboutSection() {
 
       gsap.fromTo(
         ".about-circle",
-        { opacity: 0, y: 48, scale: 0.92 },
+        { opacity: 0, y: 40, scale: 0.97 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.8,
-          stagger: 0.14,
+          duration: MOTION.duration.card,
+          stagger: MOTION.stagger.cards,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
             trigger: ".about-circles-row",
-            start: "top 88%",
+            start: "top 85%",
             toggleActions: MOTION.scrollTrigger.toggleActions,
           },
         }
@@ -77,88 +98,91 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full bg-[#e2e2e2] pt-[140px] pb-[110px] sm:pb-[130px] overflow-hidden"
+      className="relative w-full bg-[#e2e2e2] py-[clamp(84px,8.5vw,140px)] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 flex flex-col items-center text-center">
-        {/* Heading with inline rounded food pills */}
-        <h2 className="about-reveal font-display text-[#111111] text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[1100px]">
-          <span className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2">
-            <span>WHERE</span>
-            <span className="inline-block w-[68px] h-[48px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
-              <Image
-                src="/images/07-image-a3afa0.png"
-                alt="Freshly plated meal"
-                width={320}
-                height={256}
-                className="w-full h-full object-cover"
-              />
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 flex flex-col items-center text-center">
+        {/* Heading with inline rounded food pills — line-by-line reveal */}
+        <h2 className="font-display text-[#111111] text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[1100px]">
+          <span className="block overflow-hidden py-1">
+            <span className="about-line inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2">
+              <span>WHERE</span>
+              <span className="inline-block w-[68px] h-[48px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
+                <Image
+                  src="/images/07-image-a3afa0.png"
+                  alt="Freshly plated meal"
+                  width={320}
+                  height={256}
+                  className="w-full h-full object-cover"
+                />
+              </span>
+              <span>GREAT FOOD</span>
             </span>
-            <span>GREAT FOOD</span>
           </span>
-          <br />
-          <span className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2 mt-1">
-            <span>BRINGS PEOPLE</span>
-            <span className="inline-block w-[68px] h-[48px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
-              <Image
-                src="/images/08-image-b6e0ff.png"
-                alt="Artisan pizza slice"
-                width={320}
-                height={256}
-                className="w-full h-full object-cover"
-              />
+          <span className="block overflow-hidden py-1">
+            <span className="about-line inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2">
+              <span>BRINGS PEOPLE</span>
+              <span className="inline-block w-[68px] h-[48px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
+                <Image
+                  src="/images/08-image-b6e0ff.png"
+                  alt="Artisan pizza slice"
+                  width={320}
+                  height={256}
+                  className="w-full h-full object-cover"
+                />
+              </span>
+              <span>TOGETHER</span>
             </span>
-            <span>TOGETHER</span>
           </span>
         </h2>
 
         {/* Subtitle */}
-        <p className="about-reveal font-body text-[#414141] text-[16px] sm:text-[18px] leading-[1.55] max-w-[540px] mt-6">
+        <p className="about-reveal font-body text-[#414141] text-[15px] sm:text-[18px] leading-[1.5] max-w-[560px] mt-7 sm:mt-8">
           Enjoy chef-crafted flavors, warm hospitality, and an inviting
           atmosphere made for unforgettable dining moments.
         </p>
 
         {/* Daily Service Tapered Dividers */}
-        <div className="about-reveal w-full max-w-[642px] mt-10 flex flex-col gap-5">
+        <div className="about-reveal w-full max-w-[642px] mt-7 sm:mt-8 flex flex-col gap-4 sm:gap-5">
           <TaperedDivider />
-          <h5 className="font-display text-[#111111] text-[20px] sm:text-[24px] leading-[1.1] tracking-[0.02em]">
+          <h5 className="font-display text-[#111111] text-[18px] sm:text-[24px] leading-[1.1] tracking-[0.02em]">
             DAILY SERVICE · 11:30 AM — 11:30 PM
           </h5>
           <TaperedDivider />
         </div>
 
         {/* About us CTA */}
-        <div className="about-reveal mt-10">
+        <div className="about-reveal mt-7 sm:mt-8">
           <PillButton href="/about">About us</PillButton>
         </div>
       </div>
 
-      {/* 3 Large Circular Food Photos (bleeding off viewport edges on desktop like reference) */}
-      <div className="about-circles-row relative left-1/2 -translate-x-1/2 w-full lg:w-[max(1860px,118vw)] mt-16 sm:mt-20 px-5 lg:px-0 flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-10 2xl:gap-14">
-        <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[580px] lg:h-[580px] 2xl:w-[680px] 2xl:h-[680px] rounded-full overflow-hidden shrink-0">
+      {/* 3 Fluid Circular Food Photos */}
+      <div className="about-circles-row relative left-1/2 -translate-x-1/2 w-full md:w-[114vw] max-w-[2200px] mt-14 sm:mt-16 px-5 md:px-0 flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-8">
+        <div className="about-circle w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[35vw] md:h-[35vw] max-w-[600px] max-h-[600px] rounded-full overflow-hidden shrink-0">
           <Image
             src="/images/09-main-content-9cb4af.png"
             alt="Crispy fried chicken meal"
             width={620}
             height={740}
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.07]"
           />
         </div>
-        <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[580px] lg:h-[580px] 2xl:w-[680px] 2xl:h-[680px] rounded-full overflow-hidden shrink-0">
+        <div className="about-circle w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[35vw] md:h-[35vw] max-w-[600px] max-h-[600px] rounded-full overflow-hidden shrink-0">
           <Image
             src="/images/10-main-content-c38147.jpg"
             alt="Guest enjoying signature burger"
             width={620}
             height={413}
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.07]"
           />
         </div>
-        <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[580px] lg:h-[580px] 2xl:w-[680px] 2xl:h-[680px] rounded-full overflow-hidden shrink-0">
+        <div className="about-circle w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[35vw] md:h-[35vw] max-w-[600px] max-h-[600px] rounded-full overflow-hidden shrink-0">
           <Image
             src="/images/11-main-content-31a092.jpg"
             alt="Sharing wood-fired pizza"
             width={620}
             height={413}
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.07]"
           />
         </div>
       </div>

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MOTION } from "@/lib/motion";
+import { MOTION, prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,47 +12,62 @@ const GALLERY_PHOTOS = [
   {
     src: "/images/23-card-image-fdbb23.jpg",
     alt: "Guest sipping drink at table",
-    tilt: "-rotate-[10deg]",
-    offset: "lg:translate-y-8",
+    tilt: "-rotate-[6deg]",
+    offset: "lg:translate-y-6",
   },
   {
     src: "/images/26-gallary-section-e0ce62.jpg",
     alt: "Friends enjoying burgers and fries",
-    tilt: "rotate-[6deg]",
-    offset: "lg:-translate-y-6",
+    tilt: "rotate-[5deg]",
+    offset: "lg:-translate-y-5",
   },
   {
     src: "/images/27-gallary-section-2f3770.jpg",
     alt: "Crispy chicken and fries dip",
-    tilt: "-rotate-[5deg]",
-    offset: "lg:translate-y-8",
+    tilt: "-rotate-[4deg]",
+    offset: "lg:translate-y-6",
   },
   {
     src: "/images/28-gallary-section-d787bd.png",
     alt: "Smiling guest with fries",
-    tilt: "rotate-[8deg]",
+    tilt: "rotate-[6deg]",
     offset: "lg:-translate-y-4",
   },
   {
     src: "/images/21-card-image-df8f3e.jpg",
     alt: "Guest enjoying burger",
-    tilt: "-rotate-[8deg]",
-    offset: "lg:translate-y-6",
+    tilt: "-rotate-[5deg]",
+    offset: "lg:translate-y-5",
   },
 ];
 
 export function GallerySection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const dragState = useRef<{ active: boolean; startX: number; base: number }>({
+    active: false,
+    startX: 0,
+    base: 0,
+  });
+  const [cursor, setCursor] = useState<{
+    visible: boolean;
+    x: number;
+    y: number;
+  }>({ visible: false, x: 0, y: 0 });
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".gallery-heading",
-        { opacity: 0, y: 36 },
+        ".gallery-line",
+        { yPercent: 110, opacity: 0 },
         {
+          yPercent: 0,
           opacity: 1,
-          y: 0,
-          duration: MOTION.duration.base,
+          duration: MOTION.duration.heading,
+          stagger: MOTION.stagger.lines,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
@@ -65,13 +80,13 @@ export function GallerySection() {
 
       gsap.fromTo(
         ".gallery-card",
-        { opacity: 0, y: 50, scale: 0.94 },
+        { opacity: 0, y: 40, scale: 0.97 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.75,
-          stagger: 0.12,
+          duration: MOTION.duration.card,
+          stagger: MOTION.stagger.cards,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
@@ -86,40 +101,107 @@ export function GallerySection() {
     return () => ctx.revert();
   }, []);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragState.current = {
+      active: true,
+      startX: e.clientX,
+      base: dragOffset,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setCursor({
+      visible: true,
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+    if (!dragState.current.active) return;
+    const delta = e.clientX - dragState.current.startX;
+    const clamped = Math.max(-240, Math.min(240, dragState.current.base + delta));
+    setDragOffset(clamped);
+  };
+
+  const handlePointerUp = () => {
+    dragState.current.active = false;
+  };
+
   return (
     <section
       id="gallery"
       ref={sectionRef}
-      className="relative w-full bg-[#e2e2e2] pt-[140px] pb-[150px] overflow-hidden"
+      className="relative w-full bg-[#e2e2e2] py-[clamp(84px,8.5vw,140px)] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-        <h2 className="gallery-heading font-display text-[#111111] text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[480px] mx-auto mb-20">
-          MAKE EVERY MOMENT COUNT
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <h2 className="font-display text-[#111111] text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[480px] mx-auto mb-14 sm:mb-16">
+          <span className="block overflow-hidden">
+            <span className="gallery-line block">MAKE EVERY</span>
+          </span>
+          <span className="block overflow-hidden">
+            <span className="gallery-line block">MOMENT COUNT</span>
+          </span>
         </h2>
       </div>
 
-      {/* Tilted Overlapping Photo Strip (bleeding off viewport edges on desktop like reference) */}
-      <div className="gallery-strip relative left-1/2 -translate-x-1/2 w-full lg:w-[max(1920px,115vw)] px-4 lg:px-0 grid grid-cols-2 lg:flex items-center justify-center gap-4 lg:gap-0">
-        {GALLERY_PHOTOS.map((photo, idx) => (
+      {/* Horizontal Draggable Tilted Strip + Floating DRAG Cursor Badge */}
+      <div
+        ref={stripRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={() => {
+          handlePointerUp();
+          setCursor((c) => ({ ...c, visible: false }));
+        }}
+        className="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing py-4"
+      >
+        {/* Floating 72px DRAG badge on desktop */}
+        {cursor.visible && (
           <div
-            key={idx}
-            className={`gallery-card lg:-mx-3 shrink-0 ${
-              idx === 4 ? "col-span-2 max-w-[240px] mx-auto lg:max-w-none lg:mx-0" : ""
-            }`}
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(${cursor.x - 36}px, ${cursor.y - 36}px, 0)`,
+            }}
+            className="hidden lg:flex pointer-events-none absolute top-0 left-0 z-30 w-[72px] h-[72px] rounded-full bg-[#dc1425] text-white font-body font-bold text-[12px] tracking-[0.08em] items-center justify-center shadow-lg transition-transform duration-75"
           >
-            <div
-              className={`group relative aspect-[3/4] lg:w-[400px] lg:h-[520px] 2xl:w-[480px] 2xl:h-[620px] rounded-[28px] overflow-hidden shadow-md transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] hover:z-20 ${photo.tilt} ${photo.offset}`}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={600}
-                height={800}
-                className="w-full h-full object-cover"
-              />
-            </div>
+            DRAG
           </div>
-        ))}
+        )}
+
+        <div
+          style={{
+            transform: `translate3d(${dragOffset}px, 0, 0)`,
+            transition: dragState.current.active
+              ? "none"
+              : "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          className="gallery-strip relative left-1/2 -translate-x-1/2 w-full lg:w-[116vw] max-w-[2300px] px-4 lg:px-0 grid grid-cols-2 lg:flex items-center justify-center gap-4 lg:gap-5"
+        >
+          {GALLERY_PHOTOS.map((photo, idx) => (
+            <div
+              key={idx}
+              className={`gallery-card shrink-0 ${
+                idx === 4
+                  ? "col-span-2 max-w-[240px] mx-auto lg:max-w-none lg:mx-0"
+                  : ""
+              }`}
+            >
+              <div
+                className={`group relative aspect-[3/4] lg:w-[22vw] lg:max-w-[380px] rounded-[24px] overflow-hidden shadow-md ${photo.tilt} ${photo.offset}`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={600}
+                  height={800}
+                  draggable={false}
+                  className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

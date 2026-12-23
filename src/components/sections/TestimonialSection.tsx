@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScallopEdge } from "@/components/ui/ScallopEdge";
-import { MOTION } from "@/lib/motion";
+import { MOTION, prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,32 +56,73 @@ function FiveStars() {
 export function TestimonialSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [paused, setPaused] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
   const active = TESTIMONIALS[index];
 
-  const handleStep = (dir: -1 | 1) => {
-    setIndex((prev) => (prev + dir + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const handleStep = (stepDir: -1 | 1) => {
+    setDir(stepDir);
+    setIndex(
+      (prev) => (prev + stepDir + TESTIMONIALS.length) % TESTIMONIALS.length
+    );
   };
 
   useEffect(() => {
-    if (!cardRef.current) return;
-    gsap.fromTo(
-      cardRef.current,
-      { opacity: 0.4, y: 10 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-    );
-  }, [index]);
+    if (paused) return;
+    const timer = setInterval(() => {
+      setDir(1);
+      setIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, [paused]);
 
   useEffect(() => {
+    if (!cardRef.current || prefersReducedMotion()) return;
+    gsap.fromTo(
+      cardRef.current,
+      { opacity: 0.35, x: dir * 24 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.55,
+        ease: MOTION.ease.out,
+        clearProps: "transform",
+      }
+    );
+  }, [index, dir]);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
+        ".testimonial-line",
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: MOTION.duration.heading,
+          stagger: MOTION.stagger.lines,
+          ease: MOTION.ease.out,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: MOTION.scrollTrigger.start,
+            toggleActions: MOTION.scrollTrigger.toggleActions,
+          },
+        }
+      );
+
+      gsap.fromTo(
         ".testimonial-reveal",
-        { opacity: 0, y: 36 },
+        { opacity: 0, y: 36, scale: 0.97 },
         {
           opacity: 1,
           y: 0,
-          duration: MOTION.duration.base,
+          scale: 1,
+          duration: MOTION.duration.card,
           stagger: 0.12,
           ease: MOTION.ease.out,
           clearProps: "transform",
@@ -101,7 +142,9 @@ export function TestimonialSection() {
     <section
       id="testimonials"
       ref={sectionRef}
-      className="relative w-full min-h-[820px] lg:h-[981px] py-[120px] sm:py-[140px] flex flex-col justify-center overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative w-full min-h-[720px] lg:min-h-[880px] py-[clamp(96px,9vw,140px)] flex flex-col justify-center overflow-hidden"
     >
       {/* Background Photo + Dark Overlay */}
       <div className="absolute inset-0 z-0">
@@ -119,19 +162,24 @@ export function TestimonialSection() {
 
       <ScallopEdge position="top" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8">
-        {/* Top Row: Heading + Prev/Next Buttons */}
-        <div className="testimonial-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-          <h2 className="font-display text-white text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[660px]">
-            TRUSTED BY HUNDREDS OF HAPPY GUESTS
+      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+        {/* Top Row: Heading + Circular Prev/Next Buttons */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <h2 className="font-display text-white text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[660px]">
+            <span className="block overflow-hidden">
+              <span className="testimonial-line block">TRUSTED BY HUNDREDS</span>
+            </span>
+            <span className="block overflow-hidden">
+              <span className="testimonial-line block">OF HAPPY GUESTS</span>
+            </span>
           </h2>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="testimonial-reveal flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleStep(-1)}
               aria-label="Previous testimonial"
-              className="w-12 h-12 rounded-[12px] bg-[#dc1425] text-white flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+              className="w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-[#dc1425] text-white flex items-center justify-center transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:ring-2 hover:ring-white/80 active:scale-[0.98] cursor-pointer"
             >
               <svg
                 width="20"
@@ -150,7 +198,7 @@ export function TestimonialSection() {
               type="button"
               onClick={() => handleStep(1)}
               aria-label="Next testimonial"
-              className="w-12 h-12 rounded-[12px] bg-[#dc1425] text-white flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+              className="w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-[#dc1425] text-white flex items-center justify-center transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:ring-2 hover:ring-white/80 active:scale-[0.98] cursor-pointer"
             >
               <svg
                 width="20"
@@ -168,17 +216,17 @@ export function TestimonialSection() {
           </div>
         </div>
 
-        {/* Carousel Row: Left Scallop Portrait + Center Quote Card + Right Scallop Portrait */}
+        {/* Carousel Row */}
         <div className="testimonial-reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Left Scallop-Masked Portrait */}
           <div className="hidden lg:flex lg:col-span-3 justify-center">
-            <div className="w-[300px] h-[300px] scallop-mask overflow-hidden bg-white/10">
+            <div className="w-[clamp(220px,20vw,290px)] h-[clamp(220px,20vw,290px)] scallop-mask overflow-hidden bg-white/10">
               <Image
                 src={active.leftImage}
                 alt="Happy guest"
                 width={399}
                 height={598}
-                className="w-full h-full object-cover transition-all duration-500"
+                className="w-full h-full object-cover transition-opacity duration-500"
               />
             </div>
           </div>
@@ -186,16 +234,15 @@ export function TestimonialSection() {
           {/* Center White Quote Card */}
           <div
             ref={cardRef}
-            className="lg:col-span-6 bg-white rounded-[24px] p-7 sm:p-10 shadow-xl min-h-[380px] flex flex-col justify-between"
+            className="lg:col-span-6 bg-white rounded-[24px] p-7 sm:p-10 shadow-xl min-h-[340px] sm:min-h-[380px] flex flex-col justify-between"
           >
             <div>
-              {/* Red Quote SVG */}
               <svg
                 width="60"
                 height="56"
                 viewBox="0 0 60 56"
                 fill="none"
-                className="w-[52px] h-[48px] mb-6"
+                className="w-[48px] h-[44px] sm:w-[52px] sm:h-[48px] mb-5 sm:mb-6"
                 aria-hidden="true"
               >
                 <path
@@ -208,14 +255,14 @@ export function TestimonialSection() {
                 />
               </svg>
 
-              <p className="font-display text-[#111111] text-[24px] sm:text-[28px] lg:text-[30px] leading-[1.2] tracking-[0.02em] uppercase">
+              <p className="font-display text-[#111111] text-[22px] sm:text-[28px] lg:text-[30px] leading-[1.2] tracking-[0.02em] uppercase">
                 {active.quote}
               </p>
             </div>
 
             <div className="flex items-end justify-between gap-4 mt-8 pt-4">
               <div>
-                <p className="font-body font-bold text-[18px] text-[#111111]">
+                <p className="font-body font-bold text-[17px] sm:text-[18px] text-[#111111]">
                   {active.author}
                 </p>
                 <p className="font-body text-[14px] text-[#414141]">
@@ -228,13 +275,13 @@ export function TestimonialSection() {
 
           {/* Right Scallop-Masked Portrait */}
           <div className="hidden lg:flex lg:col-span-3 justify-center">
-            <div className="w-[300px] h-[300px] scallop-mask overflow-hidden bg-white/10">
+            <div className="w-[clamp(220px,20vw,290px)] h-[clamp(220px,20vw,290px)] scallop-mask overflow-hidden bg-white/10">
               <Image
                 src={active.rightImage}
                 alt="Happy guest"
                 width={398}
                 height={266}
-                className="w-full h-full object-cover transition-all duration-500"
+                className="w-full h-full object-cover transition-opacity duration-500"
               />
             </div>
           </div>

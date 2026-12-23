@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScallopEdge } from "@/components/ui/ScallopEdge";
 import { PillButton } from "@/components/ui/PillButton";
-import { MOTION } from "@/lib/motion";
+import { MOTION, prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,14 +41,17 @@ export function EventSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".events-heading",
-        { opacity: 0, y: 36 },
+        ".events-line",
+        { yPercent: 110, opacity: 0 },
         {
+          yPercent: 0,
           opacity: 1,
-          y: 0,
-          duration: MOTION.duration.base,
+          duration: MOTION.duration.heading,
+          stagger: MOTION.stagger.lines,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
@@ -61,12 +64,13 @@ export function EventSection() {
 
       gsap.fromTo(
         ".event-card",
-        { opacity: 0, y: 40 },
+        { opacity: 0, y: 40, scale: 0.97 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.7,
-          stagger: 0.14,
+          scale: 1,
+          duration: MOTION.duration.card,
+          stagger: MOTION.stagger.cards,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
@@ -85,37 +89,42 @@ export function EventSection() {
     <section
       id="events"
       ref={sectionRef}
-      className="relative w-full bg-[#005416] py-[120px] sm:py-[140px] overflow-hidden"
+      className="relative w-full bg-[#005416] py-[clamp(96px,9vw,140px)] overflow-hidden"
     >
       <ScallopEdge position="top" />
 
-      <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8">
-        <h2 className="events-heading font-display text-white text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[660px] mx-auto mb-14">
-          ACOUSTIC EVENINGS OVER DINNER
+      <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8">
+        <h2 className="font-display text-white text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[660px] mx-auto mb-12 sm:mb-14">
+          <span className="block overflow-hidden">
+            <span className="events-line block">ACOUSTIC EVENINGS</span>
+          </span>
+          <span className="block overflow-hidden">
+            <span className="events-line block">OVER DINNER</span>
+          </span>
         </h2>
 
-        <div className="events-list mx-auto max-w-[1320px] flex flex-col gap-5">
+        <div className="events-list mx-auto max-w-[1200px] flex flex-col gap-5">
           {EVENTS.map((ev) => (
             <article
               key={ev.title}
-              className="event-card group relative bg-white/65 rounded-[24px] p-5 sm:p-6 lg:min-h-[355px] flex flex-col lg:flex-row items-stretch lg:items-center gap-6 overflow-hidden"
+              className="event-card group relative bg-white/65 rounded-[24px] p-5 sm:p-6 lg:min-h-[320px] xl:min-h-[350px] flex flex-col lg:flex-row items-stretch lg:items-center gap-6 overflow-hidden"
             >
-              {/* Left Yellow-Green Date Block */}
-              <div className="w-full lg:w-[343px] lg:h-[307px] py-8 lg:py-0 rounded-[20px] bg-[#ffdf77]/75 flex flex-col items-center justify-center shrink-0 text-center">
-                <span className="font-display text-[#111111] text-[88px] sm:text-[120px] lg:text-[140px] leading-[1.0] tracking-normal">
+              {/* Left Yellow-Green Date Block — laptop-safe width */}
+              <div className="w-full lg:w-[230px] xl:w-[310px] lg:h-[270px] xl:h-[300px] py-8 lg:py-0 rounded-[20px] bg-[#ffdf77]/75 flex flex-col items-center justify-center shrink-0 text-center">
+                <span className="font-display text-[#111111] text-[84px] sm:text-[110px] xl:text-[132px] leading-[1.0] tracking-normal">
                   {ev.day}
                 </span>
-                <span className="font-body text-[#111111] text-[18px] sm:text-[20px] mt-1">
+                <span className="font-body text-[#111111] text-[17px] sm:text-[19px] mt-1">
                   {ev.month}
                 </span>
               </div>
 
               {/* Center Text Block */}
-              <div className="flex-1 lg:max-w-[500px] lg:pl-4 z-10 flex flex-col justify-center">
-                <h3 className="font-display text-[#111111] text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.16] tracking-[0.02em] uppercase">
+              <div className="flex-1 lg:max-w-[440px] xl:max-w-[490px] lg:pl-3 z-10 flex flex-col justify-center">
+                <h3 className="font-display text-[#111111] text-[28px] sm:text-[36px] xl:text-[44px] leading-[1.12] tracking-[0.02em] uppercase">
                   {ev.title}
                 </h3>
-                <p className="font-body text-[#111111]/85 text-[15px] sm:text-[17px] leading-[1.55] mt-3 mb-6">
+                <p className="font-body text-[#111111]/85 text-[15px] sm:text-[17px] leading-[1.5] mt-3 mb-6">
                   {ev.desc}
                 </p>
                 <div>
@@ -123,14 +132,14 @@ export function EventSection() {
                 </div>
               </div>
 
-              {/* Right Circular Clipped Image */}
-              <div className="w-full h-[220px] lg:w-[460px] lg:h-[460px] lg:absolute lg:-right-[80px] lg:top-1/2 lg:-translate-y-1/2 rounded-[20px] lg:rounded-full overflow-hidden shrink-0">
+              {/* Right Circular Clipped Image — inner 1.07 zoom on hover */}
+              <div className="w-full h-[220px] lg:w-[340px] lg:h-[340px] xl:w-[440px] xl:h-[440px] lg:absolute lg:-right-[70px] xl:-right-[80px] lg:top-1/2 lg:-translate-y-1/2 rounded-[20px] lg:rounded-full overflow-hidden shrink-0">
                 <Image
                   src={ev.image}
                   alt={ev.title}
                   width={501}
                   height={501}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
                 />
               </div>
             </article>

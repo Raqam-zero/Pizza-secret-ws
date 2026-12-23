@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PillButton } from "@/components/ui/PillButton";
+import { MOTION, prefersReducedMotion } from "@/lib/motion";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function NorthEastArrow() {
   return (
@@ -18,8 +23,53 @@ function NorthEastArrow() {
 }
 
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !footerRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".footer-col",
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: MOTION.duration.body,
+          stagger: 0.08,
+          ease: MOTION.ease.out,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 88%",
+            toggleActions: MOTION.scrollTrigger.toggleActions,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".footer-logo-reveal",
+        { opacity: 0, y: 32 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: MOTION.duration.heading,
+          delay: 0.15,
+          ease: MOTION.ease.out,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 85%",
+            toggleActions: MOTION.scrollTrigger.toggleActions,
+          },
+        }
+      );
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,38 +80,41 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#111111] text-white pt-[72px] sm:pt-[90px] overflow-hidden">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+    <footer
+      ref={footerRef}
+      className="relative w-full bg-[#111111] text-white pt-[clamp(64px,6vw,96px)] overflow-hidden"
+    >
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         {/* Top 4-Column Grid */}
-        <div className="mx-auto max-w-[1320px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-8">
+        <div className="mx-auto max-w-[1200px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-8">
           {/* COMPANY */}
-          <div className="lg:col-span-2">
-            <h4 className="font-display text-white text-[28px] leading-[1.8] mb-3">
+          <div className="footer-col lg:col-span-2">
+            <h4 className="font-display text-white text-[22px] sm:text-[26px] leading-[1.6] uppercase mb-3">
               COMPANY
             </h4>
-            <ul className="flex flex-col gap-2.5 font-body text-[16px] text-[#c0c0c0]">
+            <ul className="flex flex-col gap-2.5 font-body text-[15px] sm:text-[16px] text-[#c0c0c0]">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-white hover:underline underline-offset-4 transition-colors duration-250">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white hover:underline underline-offset-4 transition-colors duration-250">
                   About us
                 </Link>
               </li>
               <li>
-                <Link href="/menu" className="hover:text-white transition-colors">
+                <Link href="/menu" className="hover:text-white hover:underline underline-offset-4 transition-colors duration-250">
                   Menu
                 </Link>
               </li>
               <li>
-                <Link href="/event" className="hover:text-white transition-colors">
+                <Link href="/event" className="hover:text-white hover:underline underline-offset-4 transition-colors duration-250">
                   Event
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-white hover:underline underline-offset-4 transition-colors duration-250">
                   Contact Us
                 </Link>
               </li>
@@ -69,11 +122,11 @@ export function Footer() {
           </div>
 
           {/* OPING TIME */}
-          <div className="lg:col-span-3">
-            <h4 className="font-display text-white text-[28px] leading-[1.8] mb-3">
+          <div className="footer-col lg:col-span-3">
+            <h4 className="font-display text-white text-[22px] sm:text-[26px] leading-[1.6] uppercase mb-3">
               OPING TIME
             </h4>
-            <ul className="flex flex-col gap-2.5 font-body text-[16px] text-[#c0c0c0]">
+            <ul className="flex flex-col gap-2.5 font-body text-[15px] sm:text-[16px] text-[#c0c0c0]">
               <li>Tue - Fri : 1:30PM - 12 PM</li>
               <li>Sat - Sun : 11 AM - 12 PM</li>
               <li>Monday : Closed</li>
@@ -82,11 +135,11 @@ export function Footer() {
           </div>
 
           {/* SOCIAL */}
-          <div className="lg:col-span-3">
-            <h4 className="font-display text-white text-[28px] leading-[1.8] mb-3">
+          <div className="footer-col lg:col-span-3">
+            <h4 className="font-display text-white text-[22px] sm:text-[26px] leading-[1.6] uppercase mb-3">
               SOCIAL
             </h4>
-            <ul className="flex flex-col gap-2.5 font-body text-[16px] text-[#c0c0c0]">
+            <ul className="flex flex-col gap-2.5 font-body text-[15px] sm:text-[16px] text-[#c0c0c0]">
               {[
                 { label: "Twitter (X)", href: "https://x.com" },
                 { label: "Facebook", href: "https://facebook.com" },
@@ -98,7 +151,7 @@ export function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-2 hover:text-white transition-colors"
+                    className="group inline-flex items-center gap-2 hover:text-white transition-colors duration-250"
                   >
                     <span>{s.label}</span>
                     <NorthEastArrow />
@@ -109,15 +162,15 @@ export function Footer() {
           </div>
 
           {/* SUBSCRIBE TO OUR NEWS LETTER */}
-          <div className="lg:col-span-4">
-            <h4 className="font-display text-white text-[28px] leading-[1.3] mb-4">
+          <div className="footer-col lg:col-span-4">
+            <h4 className="font-display text-white text-[22px] sm:text-[26px] leading-[1.3] uppercase mb-4">
               SUBSCRIBE TO OUR NEWS LETTER
             </h4>
             <form onSubmit={handleSubscribe} className="flex flex-col gap-4">
               <div>
                 <label
                   htmlFor="footer-email"
-                  className="block font-body text-[15px] text-[#c0c0c0] mb-2"
+                  className="block font-body text-[14px] sm:text-[15px] text-[#c0c0c0] mb-2"
                 >
                   Email addres
                 </label>
@@ -128,7 +181,7 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="info@yourmail.com"
-                  className="w-full h-[54px] px-4 rounded-[10px] border border-white/15 bg-transparent font-body text-[15px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#dc1425] transition-colors"
+                  className="w-full h-[54px] px-4 rounded-[12px] border border-white/15 bg-transparent font-body text-[15px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#dc1425] transition-colors"
                 />
               </div>
               {subscribed ? (
@@ -139,7 +192,7 @@ export function Footer() {
                 <div>
                   <PillButton
                     type="submit"
-                    className="!shadow-[0_3px_0_#ffffff] hover:!shadow-[0_5px_0_#ffffff]"
+                    className="!shadow-[0_3px_0_#ffffff]"
                   >
                     Book a table
                   </PillButton>
@@ -150,21 +203,21 @@ export function Footer() {
         </div>
 
         {/* Giant UMAMI Watermark Logo */}
-        <div className="mx-auto max-w-[1320px] pt-2 pb-0 flex justify-center">
+        <div className="footer-logo-reveal mx-auto max-w-[1200px] pt-2 pb-0 flex justify-center">
           <Image
             src="/images/35-logo-image-3135b8.svg"
             alt="UMAMI"
             width={955}
             height={297}
             unoptimized
-            className="w-full max-w-[880px] h-auto select-none translate-y-2"
+            className="w-full max-w-[860px] h-auto select-none translate-y-2"
           />
         </div>
       </div>
 
       {/* Bottom Green Copyright Bar */}
       <div className="relative z-10 w-full bg-[#005416] py-4 px-5 sm:px-8">
-        <div className="mx-auto max-w-[1320px] flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-[14px] text-white/90">
+        <div className="mx-auto max-w-[1200px] flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-[13px] sm:text-[14px] text-white/90">
           <span>© Umami - 2027</span>
           <div className="flex items-center gap-6">
             <Link href="/legal/privacy-policy" className="hover:underline">

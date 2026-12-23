@@ -1,22 +1,32 @@
 export const MOTION = {
   ease: {
+    // GSAP power3.out closely matches CSS cubic-bezier(0.22, 1, 0.36, 1) with zero bounce
     out: "power3.out",
-    inOut: "power2.inOut",
-    smooth: "cubic-bezier(0.44, 0, 0.56, 1)",
-    spring: "back.out(1.4)",
+    css: "cubic-bezier(0.22, 1, 0.36, 1)",
+    linear: "none",
   },
   duration: {
-    fast: 0.35,
-    base: 0.65,
-    slow: 0.9,
+    hover: 0.35,
+    cardHover: 0.6,
+    base: 0.7,
+    body: 0.7,
+    heading: 0.8,
+    card: 0.8,
+    heroBg: 1.0,
   },
   stagger: {
-    tight: 0.06,
+    chars: 0.025,
+    lines: 0.1,
     base: 0.1,
-    cards: 0.12,
+    cards: 0.1,
   },
   scrollTrigger: {
-    start: "top 85%",
+    start: "top 82%",
     toggleActions: "play none none none" as const,
   },
 } as const;
+
+export function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}

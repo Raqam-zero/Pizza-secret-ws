@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PillButton } from "@/components/ui/PillButton";
-import { MOTION } from "@/lib/motion";
+import { MOTION, prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,14 +52,17 @@ export function DishesSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".dishes-heading",
-        { opacity: 0, y: 36 },
+        ".dishes-line",
+        { yPercent: 110, opacity: 0 },
         {
+          yPercent: 0,
           opacity: 1,
-          y: 0,
-          duration: MOTION.duration.base,
+          duration: MOTION.duration.heading,
+          stagger: MOTION.stagger.lines,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
@@ -72,17 +75,18 @@ export function DishesSection() {
 
       gsap.fromTo(
         ".dish-card",
-        { opacity: 0, y: 44 },
+        { opacity: 0, y: 40, scale: 0.97 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.7,
-          stagger: 0.1,
+          scale: 1,
+          duration: MOTION.duration.card,
+          stagger: MOTION.stagger.cards,
           ease: MOTION.ease.out,
           clearProps: "transform",
           scrollTrigger: {
             trigger: ".dishes-grid",
-            start: "top 84%",
+            start: "top 82%",
             toggleActions: MOTION.scrollTrigger.toggleActions,
           },
         }
@@ -96,30 +100,35 @@ export function DishesSection() {
     <section
       id="dishes"
       ref={sectionRef}
-      className="relative w-full bg-[#e2e2e2] py-[110px] sm:py-[140px]"
+      className="relative w-full bg-[#e2e2e2] py-[clamp(84px,8.5vw,140px)]"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-        <h2 className="dishes-heading font-display text-[#111111] text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[520px] mx-auto mb-14">
-          OUR MOST LOVED DISHES
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <h2 className="font-display text-[#111111] text-center text-[clamp(36px,4.5vw,64px)] leading-[1.08] tracking-[0.02em] uppercase max-w-[520px] mx-auto mb-12 sm:mb-14">
+          <span className="block overflow-hidden">
+            <span className="dishes-line block">OUR MOST</span>
+          </span>
+          <span className="block overflow-hidden">
+            <span className="dishes-line block">LOVED DISHES</span>
+          </span>
         </h2>
 
-        <div className="dishes-grid mx-auto max-w-[1320px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="dishes-grid mx-auto max-w-[1200px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {DISHES.map((dish) => (
             <article
               key={dish.title}
-              className="dish-card group bg-white rounded-[24px] p-5 pb-7 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1.5"
+              className="dish-card group bg-white rounded-[24px] p-4 sm:p-5 pb-6 flex flex-col items-center text-center"
             >
-              {/* Dish Image + Scallop Badge */}
-              <div className="relative w-full aspect-[394/302] rounded-[18px] overflow-hidden mb-6">
+              {/* Dish Image + Scallop Badge (inner zoom 1.07 in 0.6s, no card lift) */}
+              <div className="relative w-full aspect-[7/5] rounded-[18px] overflow-hidden mb-5">
                 <Image
                   src={dish.image}
                   alt={dish.title}
                   width={394}
                   height={302}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
                 />
                 {/* Cream Scallop Badge */}
-                <div className="absolute top-3 left-3 w-[86px] h-[86px] flex items-center justify-center">
+                <div className="absolute top-3 left-3 w-[84px] h-[84px] flex items-center justify-center">
                   <Image
                     src="/images/14-badge-9e07dc.svg"
                     alt=""
@@ -134,16 +143,16 @@ export function DishesSection() {
                 </div>
               </div>
 
-              <h4 className="font-display text-[#111111] text-[26px] sm:text-[32px] leading-[1.16] tracking-[0.02em] mb-2">
+              <h4 className="font-display text-[#111111] text-[26px] sm:text-[30px] leading-[1.12] tracking-[0.02em] mb-2">
                 {dish.title}
               </h4>
 
-              <p className="font-body text-[#414141] text-[15px] sm:text-[16px] leading-[1.5] max-w-[300px] mb-6">
+              <p className="font-body text-[#414141] text-[15px] sm:text-[16px] leading-[1.45] max-w-[300px] mb-5">
                 {dish.desc}
               </p>
 
               <div className="mt-auto">
-                <PillButton href="#contact">Try today</PillButton>
+                <PillButton href="/reservation">Try today</PillButton>
               </div>
             </article>
           ))}

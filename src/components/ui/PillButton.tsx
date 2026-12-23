@@ -5,11 +5,15 @@ interface PillButtonProps {
   href?: string;
   onClick?: () => void;
   type?: "button" | "submit";
-  variant?: "red" | "outline";
+  variant?: "red" | "outline" | "white";
   className?: string;
 }
 
-export function ArrowIcon({ className = "w-[22px] h-[16px]" }: { className?: string }) {
+export function ArrowIcon({
+  className = "w-[20px] h-[14px]",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 22 16"
@@ -38,13 +42,25 @@ export function PillButton({
 }: PillButtonProps) {
   const baseClasses =
     variant === "red"
-      ? "umami-pill-btn inline-flex items-center justify-center gap-3 rounded-full bg-[#dc1425] text-white font-body font-bold text-[15px] leading-none px-7 py-4 hover:bg-[#c31020] cursor-pointer"
-      : "inline-flex items-center justify-center gap-3 rounded-full bg-[#dc1425] border border-white text-white font-body font-bold text-[15px] leading-none px-6 py-3 hover:bg-[#b80f1e] transition-colors cursor-pointer";
+      ? "umami-pill-btn inline-flex items-center justify-center gap-2.5 h-[48px] sm:h-[52px] rounded-full bg-[#dc1425] text-white font-body font-semibold text-[15px] sm:text-[16px] leading-none whitespace-nowrap px-6 sm:px-7 hover:bg-[#c81121] cursor-pointer"
+      : variant === "white"
+        ? "inline-flex items-center justify-center gap-2.5 h-[48px] sm:h-[52px] rounded-full bg-white text-[#dc1425] font-body font-semibold text-[15px] sm:text-[16px] leading-none whitespace-nowrap px-6 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:ring-2 hover:ring-white/80 active:scale-[0.98] cursor-pointer"
+        : "inline-flex items-center justify-center gap-2.5 h-[48px] sm:h-[52px] rounded-full bg-[#dc1425] border border-white/85 text-white font-body font-semibold text-[15px] sm:text-[16px] leading-none whitespace-nowrap px-6 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-[#b80f1e] active:scale-[0.98] cursor-pointer";
 
   const content = (
     <>
-      <span>{children}</span>
-      <ArrowIcon className="w-[20px] h-[14px] shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+      <span className="relative overflow-hidden h-[19px] inline-flex flex-col justify-start">
+        <span className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+          {children}
+        </span>
+        <span
+          aria-hidden="true"
+          className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+        >
+          {children}
+        </span>
+      </span>
+      <ArrowIcon className="w-[19px] h-[14px] shrink-0 transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
     </>
   );
 

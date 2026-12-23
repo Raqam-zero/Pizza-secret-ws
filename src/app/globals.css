@@ -13,6 +13,13 @@
   --color-green: #005416;
   --color-bg: #e2e2e2;
   --color-coral: #ff7480;
+
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-heading-duration: 0.8s;
+  --motion-body-duration: 0.7s;
+  --motion-card-duration: 0.8s;
+  --motion-hover-duration: 0.35s;
+  --motion-stagger: 0.1s;
 }
 
 @layer base {
@@ -44,22 +51,20 @@
   font-family: var(--font-fragment-mono), "Fragment Mono", monospace;
 }
 
-/* Hard bottom shadow pill buttons matching reference */
+/* Unified Pill Button: outline reveal + text roll + arrow shift without layout shift */
 .umami-pill-btn {
-  box-shadow: 0 3px 0 #111111;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s ease;
+  box-shadow: 0 3px 0 #111111, inset 0 0 0 1px transparent;
+  transition: box-shadow 0.35s var(--motion-ease),
+    background-color 0.35s var(--motion-ease),
+    transform 0.2s var(--motion-ease);
 }
 
 .umami-pill-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 #111111;
+  box-shadow: 0 3px 0 #111111, inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
 }
 
 .umami-pill-btn:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 0 #111111;
+  transform: scale(0.98);
 }
 
 /* Scallop mask for testimonial portraits */
@@ -74,7 +79,7 @@
   mask-position: center;
 }
 
-/* Infinite ticker marquee */
+/* Infinite linear marquee driven by dynamically computed --marquee-duration */
 @keyframes umami-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -87,12 +92,19 @@
 .animate-umami-marquee {
   display: flex;
   width: max-content;
-  animation: umami-marquee 24s linear infinite;
+  animation: umami-marquee var(--marquee-duration, 24s) linear infinite;
   will-change: transform;
 }
 
-.animate-umami-marquee:hover {
-  animation-play-state: paused;
+/* Menu link per-character vertical wave on hover */
+.menu-wave-link .menu-wave-char {
+  display: inline-block;
+  transition: transform 0.4s var(--motion-ease);
+  transition-delay: calc(var(--char-i, 0) * 28ms);
+}
+
+.menu-wave-link:hover .menu-wave-char {
+  transform: translateY(-6px);
 }
 
 /* Gentle doodle pulse in hero */
@@ -102,14 +114,26 @@
     transform: scale(1) rotate(0deg);
   }
   50% {
-    transform: scale(1.11) rotate(3deg);
+    transform: scale(1.08) rotate(2deg);
   }
 }
 
 .animate-doodle-pulse {
-  animation: doodle-pulse 3.6s ease-in-out infinite;
+  animation: doodle-pulse 3.8s ease-in-out infinite;
 }
 
 .animate-doodle-pulse-delayed {
-  animation: doodle-pulse 3.6s ease-in-out 1.8s infinite;
+  animation: doodle-pulse 3.8s ease-in-out 1.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-umami-marquee,
+  .animate-doodle-pulse,
+  .animate-doodle-pulse-delayed {
+    animation: none !important;
+  }
+  .umami-pill-btn,
+  .menu-wave-link .menu-wave-char {
+    transition: none !important;
+  }
 }

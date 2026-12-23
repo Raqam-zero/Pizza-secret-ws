@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ArrowIcon } from "@/components/ui/PillButton";
+import { MOTION, prefersReducedMotion } from "@/lib/motion";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -15,8 +16,26 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
+function WaveText({ text }: { text: string }) {
+  return (
+    <span aria-label={text}>
+      {text.split("").map((ch, idx) => (
+        <span
+          key={idx}
+          aria-hidden="true"
+          style={{ "--char-i": idx } as React.CSSProperties}
+          className="menu-wave-char"
+        >
+          {ch === " " ? "\u00A0" : ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,24 +46,58 @@ export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Safe mount fade-down for header (after ~0.15s)
   useEffect(() => {
-    if (!menuOpen || !drawerRef.current) return;
+    if (prefersReducedMotion() || !headerRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        headerRef.current,
+        { opacity: 0, y: -18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          delay: 0.15,
+          ease: MOTION.ease.out,
+          clearProps: "transform",
+        }
+      );
+    }, headerRef);
+    return () => ctx.revert();
+  }, []);
+
+  // Overlay open animation
+  useEffect(() => {
+    if (!menuOpen || !drawerRef.current || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         drawerRef.current,
-        { opacity: 0, y: -16 },
-        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }
+        { opacity: 0, scale: 0.985 },
+        { opacity: 1, scale: 1, duration: 0.48, ease: MOTION.ease.out }
       );
       gsap.fromTo(
         ".drawer-nav-item",
-        { opacity: 0, x: -24 },
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
-          x: 0,
-          duration: 0.45,
-          stagger: 0.06,
-          ease: "power3.out",
-          delay: 0.1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: MOTION.ease.out,
+          delay: 0.12,
+          clearProps: "transform",
+        }
+      );
+      gsap.fromTo(
+        ".drawer-contact-block",
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          delay: 0.35,
+          ease: MOTION.ease.out,
+          clearProps: "transform",
         }
       );
     }, drawerRef);
@@ -55,10 +108,13 @@ export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
 
   return (
     <>
-      <header className="absolute top-0 left-0 right-0 z-40 px-6 sm:px-[30px] pt-6">
+      <header
+        ref={headerRef}
+        className="absolute top-0 left-0 right-0 z-40 px-5 sm:px-9 pt-6 sm:pt-7"
+      >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto max-w-[1800px] h-[52px] flex items-center justify-between"
+          className="mx-auto max-w-[1800px] h-[54px] flex items-center justify-between"
         >
           {/* Left MENU trigger */}
           <button
@@ -68,13 +124,13 @@ export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
             aria-expanded={menuOpen}
             className="group flex items-center gap-3 cursor-pointer"
           >
-            <span className="w-12 h-12 rounded-full bg-[#dc1425] flex flex-col items-center justify-center gap-[6px] transition-transform duration-300 group-hover:scale-105">
-              <span className="w-6 h-[2px] bg-white rounded-full" />
-              <span className="w-6 h-[2px] bg-white rounded-full" />
-              <span className="w-6 h-[2px] bg-white rounded-full" />
+            <span className="w-[48px] h-[48px] sm:w-[54px] sm:h-[54px] rounded-full bg-[#dc1425] flex flex-col items-center justify-center gap-[5px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
+              <span className="w-5 sm:w-6 h-[2px] bg-white rounded-full" />
+              <span className="w-5 sm:w-6 h-[2px] bg-white rounded-full" />
+              <span className="w-5 sm:w-6 h-[2px] bg-white rounded-full" />
             </span>
             <span
-              className={`font-body font-bold text-[15px] tracking-[0.04em] uppercase ${
+              className={`font-body font-bold text-[14px] sm:text-[15px] tracking-[0.04em] uppercase ${
                 isDarkText ? "text-[#111111]" : "text-white"
               }`}
             >
@@ -95,50 +151,53 @@ export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
                   : "/images/01-icon-2bffa3.svg"
               }
               alt="UMAMI"
-              width={96}
-              height={33}
+              width={108}
+              height={37}
               unoptimized
               priority
-              className="h-[33px] w-auto"
+              className="h-[32px] sm:h-[36px] w-auto"
             />
           </Link>
 
-          {/* Right Book a table CTA */}
+          {/* Right Book a table CTA (~170x54px) */}
           <Link
-            href="#contact"
-            className="group hidden sm:inline-flex items-center gap-2.5 h-[52px] rounded-full bg-[#dc1425] border border-white text-white font-body font-bold text-[15px] leading-none px-6 transition-colors hover:bg-[#b80f1e]"
+            href="/reservation"
+            className="group hidden sm:inline-flex items-center justify-center gap-2.5 min-w-[170px] h-[52px] rounded-full bg-[#dc1425] border border-white/85 text-white font-body font-semibold text-[15px] leading-none whitespace-nowrap px-6 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-[#b80f1e] active:scale-[0.98]"
           >
-            <span className="relative overflow-hidden h-[18px] inline-flex flex-col">
-              <span className="leading-[18px] transition-transform duration-300 group-hover:-translate-y-full">
+            <span className="relative overflow-hidden h-[19px] inline-flex flex-col">
+              <span className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
                 Book a table
               </span>
-              <span className="leading-[18px] transition-transform duration-300 group-hover:-translate-y-full">
+              <span
+                aria-hidden="true"
+                className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+              >
                 Book a table
               </span>
             </span>
-            <ArrowIcon className="w-[20px] h-[15px] transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowIcon className="w-[19px] h-[14px] shrink-0 transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
           </Link>
         </nav>
       </header>
 
-      {/* Fullscreen Red Menu Drawer */}
+      {/* Fullscreen Red Menu Overlay */}
       {menuOpen && (
         <div
           ref={drawerRef}
           role="dialog"
           aria-modal="true"
           aria-label="Site Navigation"
-          className="fixed inset-0 z-50 bg-[#dc1425] text-white flex flex-col justify-between px-5 sm:px-8 py-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#dc1425] text-white flex flex-col justify-between px-5 sm:px-9 py-6 sm:py-7 overflow-y-auto"
         >
-          {/* Drawer Top Bar */}
-          <div className="mx-auto w-full max-w-[1365px] h-[52px] flex items-center justify-between shrink-0">
+          {/* Overlay Top Bar */}
+          <div className="mx-auto w-full max-w-[1800px] h-[54px] flex items-center justify-between shrink-0">
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
               className="group flex items-center gap-3 cursor-pointer"
             >
-              <span className="w-11 h-11 rounded-full bg-white text-[#111111] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <span className="w-[48px] h-[48px] sm:w-[54px] sm:h-[54px] rounded-full bg-white text-[#111111] flex items-center justify-center transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
                 <svg
                   width="18"
                   height="18"
@@ -151,56 +210,67 @@ export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
                   <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
               </span>
-              <span className="font-body font-bold text-[14px] tracking-[0.04em] text-white uppercase">
+              <span className="font-body font-bold text-[14px] sm:text-[15px] tracking-[0.04em] text-white uppercase">
                 CLOSE
               </span>
             </button>
 
             <Link
-              href="#hero"
+              href="/"
               onClick={() => setMenuOpen(false)}
               className="flex items-center justify-center"
             >
               <Image
                 src="/images/01-icon-2bffa3.svg"
                 alt="UMAMI"
-                width={96}
-                height={33}
+                width={108}
+                height={37}
                 unoptimized
-                className="h-[33px] w-auto"
+                className="h-[32px] sm:h-[36px] w-auto"
               />
             </Link>
 
+            {/* White CTA pill with red text inside Overlay */}
             <Link
-              href="#contact"
+              href="/reservation"
               onClick={() => setMenuOpen(false)}
-              className="group hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#dc1425] border border-white text-white font-body font-bold text-[15px] leading-none px-6 py-3.5 transition-colors hover:bg-white hover:text-[#dc1425]"
+              className="group hidden sm:inline-flex items-center justify-center gap-2.5 min-w-[170px] h-[52px] rounded-full bg-white text-[#dc1425] font-body font-semibold text-[15px] leading-none whitespace-nowrap px-6 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:ring-2 hover:ring-white/80 active:scale-[0.98]"
             >
-              <span>Book a table</span>
-              <ArrowIcon className="w-[18px] h-[13px] transition-transform duration-300 group-hover:translate-x-1" />
+              <span className="relative overflow-hidden h-[19px] inline-flex flex-col">
+                <span className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+                  Book a table
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="leading-[19px] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                >
+                  Book a table
+                </span>
+              </span>
+              <ArrowIcon className="w-[19px] h-[14px] shrink-0 transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
             </Link>
           </div>
 
-          {/* Drawer Main Content */}
-          <div className="mx-auto w-full max-w-[1365px] flex-1 grid grid-cols-1 md:grid-cols-2 items-center py-10 gap-10">
-            {/* Left Nav Links */}
-            <ul className="flex flex-col gap-3 sm:gap-4 md:border-r md:border-white/40 md:pr-12">
+          {/* Overlay Main Content */}
+          <div className="mx-auto w-full max-w-[1800px] flex-1 grid grid-cols-1 md:grid-cols-2 items-end py-8 sm:py-10 gap-10">
+            {/* Left Vertical Nav Links with Character Wave Hover */}
+            <ul className="flex flex-col gap-2 sm:gap-3 md:border-r md:border-white/35 md:pr-12">
               {NAV_LINKS.map((item) => (
                 <li key={item.label} className="drawer-nav-item">
                   <Link
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="group inline-flex items-center font-display text-[48px] sm:text-[64px] leading-[1.05] text-white transition-transform duration-300 hover:translate-x-3 hover:text-[#ffefcb]"
+                    className="menu-wave-link inline-flex items-center font-display text-[44px] sm:text-[64px] lg:text-[78px] leading-[1.0] uppercase text-white transition-colors duration-300 hover:text-[#ffefcb]"
                   >
-                    {item.label}
+                    <WaveText text={item.label} />
                   </Link>
                 </li>
               ))}
             </ul>
 
-            {/* Right Contact Info */}
-            <div className="flex flex-col justify-end h-full md:pl-12">
-              <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-white/30 md:border-t-0">
+            {/* Bottom-Right Contact Info */}
+            <div className="drawer-contact-block flex flex-col justify-end md:pl-12 pb-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-white/30 md:border-t-0">
                 <div>
                   <div className="flex items-center gap-2 font-display text-[20px] tracking-[0.02em] mb-1">
                     <svg
@@ -220,7 +290,7 @@ export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
                   </div>
                   <a
                     href="mailto:hello@umail.com"
-                    className="font-body text-[16px] text-white/90 hover:text-white underline-offset-4 hover:underline"
+                    className="font-body font-semibold text-[18px] sm:text-[20px] text-white/95 hover:text-white underline-offset-4 hover:underline"
                   >
                     hello@umail.com
                   </a>
@@ -244,7 +314,7 @@ export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
                   </div>
                   <a
                     href="tel:00234567998"
-                    className="font-body text-[16px] text-white/90 hover:text-white underline-offset-4 hover:underline"
+                    className="font-body font-semibold text-[18px] sm:text-[20px] text-white/95 hover:text-white underline-offset-4 hover:underline"
                   >
                     (00) 234 567 998
                   </a>
