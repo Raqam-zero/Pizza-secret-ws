@@ -56,7 +56,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full h-[844px] sm:h-[900px] overflow-hidden flex flex-col justify-end pb-[88px] sm:pb-[100px]"
+      className="relative w-full h-screen min-h-[760px] overflow-hidden flex flex-col justify-end pb-[88px] sm:pb-[100px]"
     >
       {/* Full-bleed background pizza photo */}
       <div className="absolute inset-0 z-0">
@@ -65,12 +65,12 @@ export function HeroSection() {
           alt="Artisan pepperoni pizza slice being lifted"
           fill
           priority
-          className="object-cover object-center"
+          className="object-cover object-top"
         />
         {/* Dark vignette / bottom gradient overlay */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/30 to-black/75"
+          className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/25 to-black/75"
         />
       </div>
 
