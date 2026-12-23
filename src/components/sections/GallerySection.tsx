@@ -12,26 +12,32 @@ const GALLERY_PHOTOS = [
   {
     src: "/images/23-card-image-fdbb23.jpg",
     alt: "Guest sipping drink at table",
-    tilt: "-rotate-6",
-    offset: "translate-y-4",
+    tilt: "-rotate-[10deg]",
+    offset: "lg:translate-y-8",
   },
   {
     src: "/images/26-gallary-section-e0ce62.jpg",
     alt: "Friends enjoying burgers and fries",
-    tilt: "rotate-3",
-    offset: "-translate-y-2",
+    tilt: "rotate-[6deg]",
+    offset: "lg:-translate-y-6",
   },
   {
     src: "/images/27-gallary-section-2f3770.jpg",
     alt: "Crispy chicken and fries dip",
-    tilt: "-rotate-3",
-    offset: "translate-y-3",
+    tilt: "-rotate-[5deg]",
+    offset: "lg:translate-y-8",
   },
   {
     src: "/images/28-gallary-section-d787bd.png",
     alt: "Smiling guest with fries",
-    tilt: "rotate-6",
-    offset: "-translate-y-1",
+    tilt: "rotate-[8deg]",
+    offset: "lg:-translate-y-4",
+  },
+  {
+    src: "/images/21-card-image-df8f3e.jpg",
+    alt: "Guest enjoying burger",
+    tilt: "-rotate-[8deg]",
+    offset: "lg:translate-y-6",
   },
 ];
 
@@ -84,28 +90,34 @@ export function GallerySection() {
     <section
       id="gallery"
       ref={sectionRef}
-      className="relative w-full bg-[#e2e2e2] py-[110px] sm:py-[140px] overflow-hidden"
+      className="relative w-full bg-[#e2e2e2] pt-[140px] pb-[150px] overflow-hidden"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-        <h2 className="gallery-heading font-display text-[#111111] text-center text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[480px] mx-auto mb-16">
+        <h2 className="gallery-heading font-display text-[#111111] text-center text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[480px] mx-auto mb-20">
           MAKE EVERY MOMENT COUNT
         </h2>
       </div>
 
-      {/* Tilted Overlapping Photo Strip */}
-      <div className="gallery-strip mx-auto max-w-[1440px] px-4 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-center">
+      {/* Tilted Overlapping Photo Strip (bleeding off viewport edges on desktop like reference) */}
+      <div className="gallery-strip relative left-1/2 -translate-x-1/2 w-full lg:w-[1920px] px-4 lg:px-0 grid grid-cols-2 lg:flex items-center justify-center gap-4 lg:gap-0">
         {GALLERY_PHOTOS.map((photo, idx) => (
           <div
             key={idx}
-            className={`gallery-card group relative aspect-[3/4] rounded-[24px] overflow-hidden shadow-lg transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] hover:z-20 ${photo.tilt} ${photo.offset}`}
+            className={`gallery-card lg:-mx-3 shrink-0 ${
+              idx === 4 ? "col-span-2 max-w-[240px] mx-auto lg:max-w-none lg:mx-0" : ""
+            }`}
           >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              width={600}
-              height={800}
-              className="w-full h-full object-cover"
-            />
+            <div
+              className={`group relative aspect-[3/4] lg:w-[400px] lg:h-[520px] rounded-[28px] overflow-hidden shadow-md transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] hover:z-20 ${photo.tilt} ${photo.offset}`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={600}
+                height={800}
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         ))}
       </div>

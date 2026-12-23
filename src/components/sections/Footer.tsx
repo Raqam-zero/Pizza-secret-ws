@@ -30,10 +30,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#111111] text-white pt-[90px] sm:pt-[120px] overflow-hidden">
+    <footer className="relative w-full bg-[#111111] text-white pt-[72px] sm:pt-[90px] overflow-hidden">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         {/* Top 4-Column Grid */}
-        <div className="mx-auto max-w-[1320px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-16">
+        <div className="mx-auto max-w-[1320px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-8">
           {/* COMPANY */}
           <div className="lg:col-span-2">
             <h4 className="font-display text-white text-[28px] leading-[1.8] mb-3">
@@ -137,7 +137,12 @@ export function Footer() {
                 </p>
               ) : (
                 <div>
-                  <PillButton type="submit">Book a table</PillButton>
+                  <PillButton
+                    type="submit"
+                    className="!shadow-[0_3px_0_#ffffff] hover:!shadow-[0_5px_0_#ffffff]"
+                  >
+                    Book a table
+                  </PillButton>
                 </div>
               )}
             </form>
@@ -145,20 +150,20 @@ export function Footer() {
         </div>
 
         {/* Giant UMAMI Watermark Logo */}
-        <div className="mx-auto max-w-[1320px] pt-4 pb-6 flex justify-center">
+        <div className="mx-auto max-w-[1320px] pt-2 pb-0 flex justify-center">
           <Image
             src="/images/35-logo-image-3135b8.svg"
             alt="UMAMI"
             width={955}
             height={297}
             unoptimized
-            className="w-full max-w-[950px] h-auto select-none"
+            className="w-full max-w-[880px] h-auto select-none translate-y-2"
           />
         </div>
       </div>
 
       {/* Bottom Green Copyright Bar */}
-      <div className="w-full bg-[#005416] py-4 px-5 sm:px-8">
+      <div className="relative z-10 w-full bg-[#005416] py-4 px-5 sm:px-8">
         <div className="mx-auto max-w-[1320px] flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-[14px] text-white/90">
           <span>© Umami - 2027</span>
           <div className="flex items-center gap-6">

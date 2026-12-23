@@ -77,7 +77,7 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full bg-[#e2e2e2] pt-[120px] sm:pt-[140px] pb-[100px] sm:pb-[140px] overflow-hidden"
+      className="relative w-full bg-[#e2e2e2] pt-[140px] pb-[110px] sm:pb-[130px] overflow-hidden"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 flex flex-col items-center text-center">
         {/* Heading with inline rounded food pills */}
@@ -130,36 +130,36 @@ export function AboutSection() {
         <div className="about-reveal mt-10">
           <PillButton href="#menu">About us</PillButton>
         </div>
+      </div>
 
-        {/* 3 Large Circular Food Photos */}
-        <div className="about-circles-row w-full max-w-[1380px] mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 items-center justify-items-center">
-          <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[410px] lg:h-[410px] rounded-full overflow-hidden">
-            <Image
-              src="/images/09-main-content-9cb4af.png"
-              alt="Crispy fried chicken meal"
-              width={620}
-              height={740}
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-            />
-          </div>
-          <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[410px] lg:h-[410px] rounded-full overflow-hidden">
-            <Image
-              src="/images/10-main-content-c38147.jpg"
-              alt="Guest enjoying signature burger"
-              width={620}
-              height={413}
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-            />
-          </div>
-          <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[410px] lg:h-[410px] rounded-full overflow-hidden">
-            <Image
-              src="/images/11-main-content-31a092.jpg"
-              alt="Sharing wood-fired pizza"
-              width={620}
-              height={413}
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-            />
-          </div>
+      {/* 3 Large Circular Food Photos (bleeding off viewport edges on desktop like reference) */}
+      <div className="about-circles-row relative left-1/2 -translate-x-1/2 w-full lg:w-[1860px] mt-16 sm:mt-20 px-5 lg:px-0 flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-10">
+        <div className="about-circle w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[580px] lg:h-[580px] rounded-full overflow-hidden shrink-0">
+          <Image
+            src="/images/09-main-content-9cb4af.png"
+            alt="Crispy fried chicken meal"
+            width={620}
+            height={740}
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+        </div>
+        <div className="about-circle w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[580px] lg:h-[580px] rounded-full overflow-hidden shrink-0">
+          <Image
+            src="/images/10-main-content-c38147.jpg"
+            alt="Guest enjoying signature burger"
+            width={620}
+            height={413}
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+        </div>
+        <div className="about-circle w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[580px] lg:h-[580px] rounded-full overflow-hidden shrink-0">
+          <Image
+            src="/images/11-main-content-31a092.jpg"
+            alt="Sharing wood-fired pizza"
+            width={620}
+            height={413}
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+          />
         </div>
       </div>
     </section>
