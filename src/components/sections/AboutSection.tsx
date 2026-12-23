@@ -128,7 +128,7 @@ export function AboutSection() {
 
         {/* About us CTA */}
         <div className="about-reveal mt-10">
-          <PillButton href="#menu">About us</PillButton>
+          <PillButton href="/about">About us</PillButton>
         </div>
       </div>
 

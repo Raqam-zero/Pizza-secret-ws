@@ -7,15 +7,15 @@ import gsap from "gsap";
 import { ArrowIcon } from "@/components/ui/PillButton";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Menu", href: "#menu" },
-  { label: "Event", href: "#events" },
-  { label: "Reservation", href: "#contact" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Menu", href: "/menu" },
+  { label: "Event", href: "/event" },
+  { label: "Reservation", href: "/#contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-export function Header() {
+export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -51,6 +51,8 @@ export function Header() {
     return () => ctx.revert();
   }, [menuOpen]);
 
+  const isDarkText = variant === "dark";
+
   return (
     <>
       <header className="absolute top-0 left-0 right-0 z-40 px-6 sm:px-[30px] pt-6">
@@ -71,19 +73,27 @@ export function Header() {
               <span className="w-6 h-[2px] bg-white rounded-full" />
               <span className="w-6 h-[2px] bg-white rounded-full" />
             </span>
-            <span className="font-body font-bold text-[15px] tracking-[0.04em] text-white uppercase">
+            <span
+              className={`font-body font-bold text-[15px] tracking-[0.04em] uppercase ${
+                isDarkText ? "text-[#111111]" : "text-white"
+              }`}
+            >
               MENU
             </span>
           </button>
 
           {/* Center Logo */}
           <Link
-            href="#hero"
+            href="/"
             aria-label="Umami Home"
             className="flex items-center justify-center"
           >
             <Image
-              src="/images/01-icon-2bffa3.svg"
+              src={
+                isDarkText
+                  ? "/images/subpages/sub-23-c9405d.svg"
+                  : "/images/01-icon-2bffa3.svg"
+              }
               alt="UMAMI"
               width={96}
               height={33}

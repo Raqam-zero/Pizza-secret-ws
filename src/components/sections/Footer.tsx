@@ -41,27 +41,27 @@ export function Footer() {
             </h4>
             <ul className="flex flex-col gap-2.5 font-body text-[16px] text-[#c0c0c0]">
               <li>
-                <Link href="#hero" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white transition-colors">
                   About us
                 </Link>
               </li>
               <li>
-                <Link href="#menu" className="hover:text-white transition-colors">
+                <Link href="/menu" className="hover:text-white transition-colors">
                   Menu
                 </Link>
               </li>
               <li>
-                <Link href="#events" className="hover:text-white transition-colors">
+                <Link href="/event" className="hover:text-white transition-colors">
                   Event
                 </Link>
               </li>
               <li>
-                <Link href="#contact" className="hover:text-white transition-colors">
+                <Link href="/#contact" className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>
