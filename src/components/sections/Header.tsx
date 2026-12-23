@@ -53,10 +53,10 @@ export function Header() {
 
   return (
     <>
-      <header className="absolute top-0 left-0 right-0 z-40 px-5 sm:px-8 pt-6">
+      <header className="absolute top-0 left-0 right-0 z-40 px-6 sm:px-[30px] pt-6">
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto max-w-[1365px] h-[52px] flex items-center justify-between"
+          className="mx-auto max-w-[1800px] h-[52px] flex items-center justify-between"
         >
           {/* Left MENU trigger */}
           <button

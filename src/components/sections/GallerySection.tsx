@@ -93,13 +93,13 @@ export function GallerySection() {
       className="relative w-full bg-[#e2e2e2] pt-[140px] pb-[150px] overflow-hidden"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-        <h2 className="gallery-heading font-display text-[#111111] text-center text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[480px] mx-auto mb-20">
+        <h2 className="gallery-heading font-display text-[#111111] text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[480px] mx-auto mb-20">
           MAKE EVERY MOMENT COUNT
         </h2>
       </div>
 
       {/* Tilted Overlapping Photo Strip (bleeding off viewport edges on desktop like reference) */}
-      <div className="gallery-strip relative left-1/2 -translate-x-1/2 w-full lg:w-[1920px] px-4 lg:px-0 grid grid-cols-2 lg:flex items-center justify-center gap-4 lg:gap-0">
+      <div className="gallery-strip relative left-1/2 -translate-x-1/2 w-full lg:w-[max(1920px,115vw)] px-4 lg:px-0 grid grid-cols-2 lg:flex items-center justify-center gap-4 lg:gap-0">
         {GALLERY_PHOTOS.map((photo, idx) => (
           <div
             key={idx}
@@ -108,7 +108,7 @@ export function GallerySection() {
             }`}
           >
             <div
-              className={`group relative aspect-[3/4] lg:w-[400px] lg:h-[520px] rounded-[28px] overflow-hidden shadow-md transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] hover:z-20 ${photo.tilt} ${photo.offset}`}
+              className={`group relative aspect-[3/4] lg:w-[400px] lg:h-[520px] 2xl:w-[480px] 2xl:h-[620px] rounded-[28px] overflow-hidden shadow-md transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] hover:z-20 ${photo.tilt} ${photo.offset}`}
             >
               <Image
                 src={photo.src}

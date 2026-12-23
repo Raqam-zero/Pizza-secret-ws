@@ -129,7 +129,7 @@ export function HeroSection() {
               />
             </div>
 
-            <h1 className="hero-animate font-display text-[#ffefcb] text-[64px] sm:text-[104px] lg:text-[140px] leading-[1.05] lg:leading-[151.2px] tracking-normal uppercase select-none">
+            <h1 className="hero-animate font-display text-[#ffefcb] text-[56px] md:text-[96px] lg:text-[140px] leading-[1.08] lg:leading-[151.2px] tracking-normal uppercase select-none">
               <span className="block">EVERY BITE</span>
               {/* Curved underline between lines */}
               <span className="block mx-auto my-0.5 sm:my-1 w-[260px] sm:w-[460px] lg:w-[616px]">

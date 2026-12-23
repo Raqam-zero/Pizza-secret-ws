@@ -99,7 +99,7 @@ export function DishesSection() {
       className="relative w-full bg-[#e2e2e2] py-[110px] sm:py-[140px]"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-        <h2 className="dishes-heading font-display text-[#111111] text-center text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[520px] mx-auto mb-14">
+        <h2 className="dishes-heading font-display text-[#111111] text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[520px] mx-auto mb-14">
           OUR MOST LOVED DISHES
         </h2>
 

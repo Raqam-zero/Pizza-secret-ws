@@ -88,7 +88,7 @@ export function MenuSection() {
       <ScallopEdge position="top" />
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8">
-        <h2 className="menu-heading font-display text-white text-center text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[780px] mx-auto mb-14">
+        <h2 className="menu-heading font-display text-white text-center text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[780px] mx-auto mb-14">
           TASTE WHAT EVERYONE’S TALKING ABOUT
         </h2>
 

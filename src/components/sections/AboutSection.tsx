@@ -81,10 +81,10 @@ export function AboutSection() {
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 flex flex-col items-center text-center">
         {/* Heading with inline rounded food pills */}
-        <h2 className="about-reveal font-display text-[#111111] text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[1100px]">
+        <h2 className="about-reveal font-display text-[#111111] text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[1100px]">
           <span className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2">
             <span>WHERE</span>
-            <span className="inline-block w-[72px] h-[52px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
+            <span className="inline-block w-[68px] h-[48px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
               <Image
                 src="/images/07-image-a3afa0.png"
                 alt="Freshly plated meal"
@@ -98,7 +98,7 @@ export function AboutSection() {
           <br />
           <span className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2 mt-1">
             <span>BRINGS PEOPLE</span>
-            <span className="inline-block w-[72px] h-[52px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
+            <span className="inline-block w-[68px] h-[48px] sm:w-[96px] sm:h-[68px] rounded-[18px] overflow-hidden align-middle shadow-sm">
               <Image
                 src="/images/08-image-b6e0ff.png"
                 alt="Artisan pizza slice"
@@ -133,8 +133,8 @@ export function AboutSection() {
       </div>
 
       {/* 3 Large Circular Food Photos (bleeding off viewport edges on desktop like reference) */}
-      <div className="about-circles-row relative left-1/2 -translate-x-1/2 w-full lg:w-[1860px] mt-16 sm:mt-20 px-5 lg:px-0 flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-10">
-        <div className="about-circle w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[580px] lg:h-[580px] rounded-full overflow-hidden shrink-0">
+      <div className="about-circles-row relative left-1/2 -translate-x-1/2 w-full lg:w-[max(1860px,118vw)] mt-16 sm:mt-20 px-5 lg:px-0 flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-10 2xl:gap-14">
+        <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[580px] lg:h-[580px] 2xl:w-[680px] 2xl:h-[680px] rounded-full overflow-hidden shrink-0">
           <Image
             src="/images/09-main-content-9cb4af.png"
             alt="Crispy fried chicken meal"
@@ -143,7 +143,7 @@ export function AboutSection() {
             className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
           />
         </div>
-        <div className="about-circle w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[580px] lg:h-[580px] rounded-full overflow-hidden shrink-0">
+        <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[580px] lg:h-[580px] 2xl:w-[680px] 2xl:h-[680px] rounded-full overflow-hidden shrink-0">
           <Image
             src="/images/10-main-content-c38147.jpg"
             alt="Guest enjoying signature burger"
@@ -152,7 +152,7 @@ export function AboutSection() {
             className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
           />
         </div>
-        <div className="about-circle w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[580px] lg:h-[580px] rounded-full overflow-hidden shrink-0">
+        <div className="about-circle w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[580px] lg:h-[580px] 2xl:w-[680px] 2xl:h-[680px] rounded-full overflow-hidden shrink-0">
           <Image
             src="/images/11-main-content-31a092.jpg"
             alt="Sharing wood-fired pizza"

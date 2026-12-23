@@ -122,7 +122,7 @@ export function TestimonialSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8">
         {/* Top Row: Heading + Prev/Next Buttons */}
         <div className="testimonial-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-          <h2 className="font-display text-white text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[660px]">
+          <h2 className="font-display text-white text-[42px] lg:text-[64px] leading-[1.16] tracking-[0.02em] uppercase max-w-[660px]">
             TRUSTED BY HUNDREDS OF HAPPY GUESTS
           </h2>
 
