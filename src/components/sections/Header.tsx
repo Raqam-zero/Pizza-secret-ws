@@ -66,12 +66,12 @@ export function Header() {
             aria-expanded={menuOpen}
             className="group flex items-center gap-3 cursor-pointer"
           >
-            <span className="w-11 h-11 rounded-full bg-[#dc1425] flex flex-col items-center justify-center gap-[5px] transition-transform duration-300 group-hover:scale-105">
-              <span className="w-5 h-[2px] bg-white rounded-full" />
-              <span className="w-5 h-[2px] bg-white rounded-full" />
-              <span className="w-5 h-[2px] bg-white rounded-full" />
+            <span className="w-12 h-12 rounded-full bg-[#dc1425] flex flex-col items-center justify-center gap-[6px] transition-transform duration-300 group-hover:scale-105">
+              <span className="w-6 h-[2px] bg-white rounded-full" />
+              <span className="w-6 h-[2px] bg-white rounded-full" />
+              <span className="w-6 h-[2px] bg-white rounded-full" />
             </span>
-            <span className="font-body font-bold text-[14px] tracking-[0.04em] text-white uppercase">
+            <span className="font-body font-bold text-[15px] tracking-[0.04em] text-white uppercase">
               MENU
             </span>
           </button>
@@ -96,10 +96,17 @@ export function Header() {
           {/* Right Book a table CTA */}
           <Link
             href="#contact"
-            className="group hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#dc1425] border border-white text-white font-body font-bold text-[15px] leading-none px-6 py-3.5 transition-colors hover:bg-[#b80f1e]"
+            className="group hidden sm:inline-flex items-center gap-2.5 h-[52px] rounded-full bg-[#dc1425] border border-white text-white font-body font-bold text-[15px] leading-none px-6 transition-colors hover:bg-[#b80f1e]"
           >
-            <span>Book a table</span>
-            <ArrowIcon className="w-[18px] h-[13px] transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="relative overflow-hidden h-[18px] inline-flex flex-col">
+              <span className="leading-[18px] transition-transform duration-300 group-hover:-translate-y-full">
+                Book a table
+              </span>
+              <span className="leading-[18px] transition-transform duration-300 group-hover:-translate-y-full">
+                Book a table
+              </span>
+            </span>
+            <ArrowIcon className="w-[20px] h-[15px] transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </nav>
       </header>

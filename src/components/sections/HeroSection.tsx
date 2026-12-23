@@ -75,9 +75,9 @@ export function HeroSection() {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8 flex flex-col items-center">
-        {/* 10-Lobed Yellow Opentable Badge */}
-        <div className="hero-badge relative w-[156px] h-[156px] sm:w-[172px] sm:h-[172px] flex flex-col items-center justify-center mb-3 sm:mb-4">
+      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-[30px] flex flex-col items-center">
+        {/* 10-Lobed Yellow Opentable Badge (kisses top of EVERY BITE at y=333..505) */}
+        <div className="hero-badge relative z-20 w-[156px] h-[156px] sm:w-[172px] sm:h-[172px] flex flex-col items-center justify-center -mb-2 sm:-mb-3">
           <Image
             src="/images/05-bg-shape-f85548.svg"
             alt=""
@@ -103,51 +103,54 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Heading + Flanking Doodles */}
+        {/* Heading Block (1320px) + Flanking Bottom Text */}
         <div className="relative w-full max-w-[1320px] flex flex-col items-center text-center">
-          {/* Left Chef Hat Doodle */}
-          <div className="hidden md:block absolute left-[10%] lg:left-[14%] -top-10 animate-doodle-pulse pointer-events-none">
-            <Image
-              src="/images/02-icon-01-dbc41d.svg"
-              alt=""
-              width={90}
-              height={84}
-              unoptimized
-            />
-          </div>
-
-          {/* Right Burger Doodle */}
-          <div className="hidden md:block absolute right-[10%] lg:right-[14%] -top-8 animate-doodle-pulse-delayed pointer-events-none">
-            <Image
-              src="/images/03-icon-02-58599e.svg"
-              alt=""
-              width={61}
-              height={62}
-              unoptimized
-            />
-          </div>
-
-          <h1 className="hero-animate font-display text-[#ffefcb] text-[64px] sm:text-[104px] lg:text-[140px] leading-[1.05] lg:leading-[151.2px] tracking-normal uppercase select-none">
-            <span className="block">EVERY BITE</span>
-            {/* Curved underline between lines */}
-            <span className="block mx-auto my-1 sm:my-2 w-[260px] sm:w-[460px] lg:w-[616px]">
+          {/* Title Wrap (754px) with Chef Hat & Burger Doodles */}
+          <div className="relative w-full max-w-[754px] flex flex-col items-center">
+            {/* Left Chef Hat Doodle */}
+            <div className="hidden md:block absolute -left-8 lg:-left-10 -top-14 animate-doodle-pulse pointer-events-none">
               <Image
-                src="/images/04-line-wrap-165c4e.svg"
+                src="/images/02-icon-01-dbc41d.svg"
                 alt=""
-                width={616}
-                height={13}
+                width={90}
+                height={84}
                 unoptimized
-                className="w-full h-auto"
               />
-            </span>
-            <span className="block">FEELS SPECIAL</span>
-          </h1>
-        </div>
+            </div>
 
-        {/* Bottom Metadata Row */}
-        <div className="hero-animate w-full max-w-[1320px] flex items-center justify-between mt-4 sm:mt-2 text-white/95 font-body text-[15px] sm:text-[18px]">
-          <span>Serving Since 1996</span>
-          <span>30% Off Reservations</span>
+            {/* Right Burger Doodle */}
+            <div className="hidden md:block absolute -right-6 lg:-right-8 -top-12 animate-doodle-pulse-delayed pointer-events-none">
+              <Image
+                src="/images/03-icon-02-58599e.svg"
+                alt=""
+                width={61}
+                height={62}
+                unoptimized
+              />
+            </div>
+
+            <h1 className="hero-animate font-display text-[#ffefcb] text-[64px] sm:text-[104px] lg:text-[140px] leading-[1.05] lg:leading-[151.2px] tracking-normal uppercase select-none">
+              <span className="block">EVERY BITE</span>
+              {/* Curved underline between lines */}
+              <span className="block mx-auto my-0.5 sm:my-1 w-[260px] sm:w-[460px] lg:w-[616px]">
+                <Image
+                  src="/images/04-line-wrap-165c4e.svg"
+                  alt=""
+                  width={616}
+                  height={13}
+                  unoptimized
+                  className="w-full h-auto"
+                />
+              </span>
+              <span className="block">FEELS SPECIAL</span>
+            </h1>
+          </div>
+
+          {/* Bottom Metadata Row (aligned with bottom of FEELS SPECIAL on desktop) */}
+          <div className="hero-animate w-full flex items-center justify-between mt-4 lg:mt-0 lg:absolute lg:bottom-1 lg:left-0 lg:right-0 text-white/95 font-body text-[15px] sm:text-[18px]">
+            <span>Serving Since 1996</span>
+            <span>30% Off Reservations</span>
+          </div>
         </div>
       </div>
 
