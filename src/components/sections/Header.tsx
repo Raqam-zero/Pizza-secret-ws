@@ -11,8 +11,8 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Menu", href: "/menu" },
   { label: "Event", href: "/event" },
-  { label: "Reservation", href: "/#contact" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Reservation", href: "/reservation" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header({ variant = "light" }: { variant?: "light" | "dark" }) {

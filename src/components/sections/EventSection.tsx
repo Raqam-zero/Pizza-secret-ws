@@ -14,6 +14,7 @@ const EVENTS = [
   {
     day: "10",
     month: "June",
+    slug: "curated-flavors-smooth-jazz-evenings",
     title: "CURATED FLAVORS & SMOOTH JAZZ EVENINGS",
     desc: "An elevated dining experience where refined flavors meet the rhythm of smooth live jazz.",
     image: "/images/29-card-image-f2740f.jpg",
@@ -21,6 +22,7 @@ const EVENTS = [
   {
     day: "13",
     month: "May",
+    slug: "behind-the-kitchen-our-signature-recipes",
     title: "BEHIND THE KITCHEN OUR SIGNATURE RECIPES",
     desc: "Explore the techniques and passion behind the dishes and team our guests love most always.",
     image: "/images/30-card-image-c71eb3.jpg",
@@ -28,6 +30,7 @@ const EVENTS = [
   {
     day: "30",
     month: "July",
+    slug: "summer-seafood-festival-begins",
     title: "SUMMER SEAFOOD FESTIVAL BEGINS",
     desc: "Enjoy fresh seafood item, chef specials, and vibrant coastal flavours item and food this summer.",
     image: "/images/31-card-image-8d306c.png",
@@ -116,7 +119,7 @@ export function EventSection() {
                   {ev.desc}
                 </p>
                 <div>
-                  <PillButton href="#contact">Read More</PillButton>
+                  <PillButton href={`/event/${ev.slug}`}>Read More</PillButton>
                 </div>
               </div>
 

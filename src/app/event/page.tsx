@@ -11,6 +11,7 @@ const EVENTS = [
   {
     day: "05",
     month: "January",
+    slug: "curated-flavors-smooth-jazz-evenings",
     title: "CURATED FLAVORS & SMOOTH JAZZ EVENINGS",
     desc: "An elevated dining experience where refined flavors meet the rhythm of smooth live jazz.",
     image: "/images/subpages/sub-32-018a0e.png",
@@ -18,6 +19,7 @@ const EVENTS = [
   {
     day: "05",
     month: "January",
+    slug: "behind-the-kitchen-our-signature-recipes",
     title: "BEHIND THE KITCHEN OUR SIGNATURE RECIPES",
     desc: "Explore the techniques and passion behind the dishes and team our guests love most always.",
     image: "/images/subpages/sub-33-10a247.png",
@@ -25,6 +27,7 @@ const EVENTS = [
   {
     day: "05",
     month: "January",
+    slug: "summer-seafood-festival-begins",
     title: "SUMMER SEAFOOD FESTIVAL BEGINS",
     desc: "Enjoy fresh seafood item, chef specials, and vibrant coastal flavours item and food this summer.",
     image: "/images/subpages/sub-34-8d306c.png",
@@ -32,6 +35,7 @@ const EVENTS = [
   {
     day: "05",
     month: "January",
+    slug: "live-jazz-night-and-chef-specials",
     title: "LIVE JAZZ NIGHT AND CHEF SPECIALS",
     desc: "Unwind with live acoustic sets, seasonal tasting plates, and handcrafted drinks all evening.",
     image: "/images/subpages/sub-35-f72d01.png",
@@ -103,7 +107,7 @@ export default function EventPage() {
                   </div>
 
                   <div>
-                    <PillButton href="/#contact">Read More</PillButton>
+                    <PillButton href={`/event/${ev.slug}`}>Read More</PillButton>
                   </div>
                 </article>
               ))}

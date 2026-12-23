@@ -61,7 +61,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -167,10 +167,10 @@ export function Footer() {
         <div className="mx-auto max-w-[1320px] flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-[14px] text-white/90">
           <span>© Umami - 2027</span>
           <div className="flex items-center gap-6">
-            <Link href="#hero" className="hover:underline">
+            <Link href="/legal/privacy-policy" className="hover:underline">
               Privacy policy
             </Link>
-            <Link href="#hero" className="hover:underline">
+            <Link href="/legal/terms-conditions" className="hover:underline">
               Terms &amp; Condition
             </Link>
           </div>
