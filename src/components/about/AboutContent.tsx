@@ -451,40 +451,42 @@ export function AboutContent({
         </div>
       </section>
 
-      {/* 6. Make a Reservation Banner */}
-      <section
-        ref={bannerRef}
-        className="relative flex h-[540px] sm:h-[700px] lg:h-[900px] w-full flex-col items-center justify-center overflow-hidden bg-black"
-      >
-        <div
-          ref={bannerImgRef}
-          className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+      {/* 6 & 7. Sticky Make a Reservation Banner + Sliding FAQ Overlay */}
+      <div className="relative w-full">
+        {/* 6. Make a Reservation Banner (Sticky Curtain Base) */}
+        <section
+          ref={bannerRef}
+          className="sticky top-0 z-0 flex h-[540px] sm:h-[700px] lg:h-[900px] w-full flex-col items-center justify-center overflow-hidden bg-black"
         >
-          <Image
-            src="/images/about-banner-reserve.jpg"
-            alt="Three guests enjoying dinner together"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-        <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/48" />
-
-        <div className="relative z-10 mx-auto flex max-w-[1380px] flex-col items-center px-5 text-center">
-          <RevealHeadline
-            lines={["MAKE A RESERVATION"]}
-            className="text-[40px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] text-white"
-          />
-          <div className="mt-8">
-            <PillButton href="/reservation" variant="white">
-              Book Now
-            </PillButton>
+          <div
+            ref={bannerImgRef}
+            className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+          >
+            <Image
+              src="/images/about-banner-reserve.jpg"
+              alt="Three guests enjoying dinner together"
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
           </div>
-        </div>
-      </section>
+          <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/48" />
 
-      {/* 7. FAQ Section */}
-      <section className="relative w-full bg-[#e2e2e2] py-20 sm:py-28 lg:py-32">
+          <div className="relative z-10 mx-auto flex max-w-[1380px] flex-col items-center px-5 text-center">
+            <RevealHeadline
+              lines={["MAKE A RESERVATION"]}
+              className="text-[40px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[0.02em] text-white"
+            />
+            <div className="mt-8">
+              <PillButton href="/reservation" variant="white">
+                Book Now
+              </PillButton>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FAQ Section (Slides Over Sticky Banner) */}
+        <section className="relative z-10 w-full bg-[#e2e2e2] py-20 sm:py-28 lg:py-32">
         <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-start gap-10 px-5 sm:px-[30px] lg:grid-cols-[647px_1fr] lg:gap-12">
           {/* Left Tall Rounded Photo */}
           <ScrollReveal
@@ -573,7 +575,8 @@ export function AboutContent({
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }
