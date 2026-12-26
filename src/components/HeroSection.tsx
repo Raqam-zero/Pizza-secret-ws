@@ -385,7 +385,8 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
       {/* Bottom Corner Labels */}
       <div
         ref={cornersRef}
-        className="absolute inset-x-0 bottom-12 sm:bottom-16 lg:bottom-20 z-10 mx-auto flex w-full max-w-[1380px] flex-col items-center justify-between gap-1.5 px-5 sm:flex-row sm:px-[30px]"
+        className="absolute inset-x-0 z-10 mx-auto flex w-full max-w-[1380px] flex-col items-center justify-between gap-1.5 px-5 sm:flex-row sm:px-[30px]"
+        style={{ bottom: "clamp(44px, 6vh, 76px)" }}
       >
         <p className="text-[16px] sm:text-[18px] lg:text-[20px] font-normal text-[#ffefcb]">
           Serving Since 1996
