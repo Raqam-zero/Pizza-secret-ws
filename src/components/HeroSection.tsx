@@ -215,7 +215,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex h-screen min-h-[640px] w-full flex-col justify-end overflow-hidden bg-black pb-14 pt-24 sm:pb-16 lg:pb-20"
+      className="relative flex h-screen min-h-[640px] w-full flex-col justify-center overflow-hidden bg-black pt-16 pb-20 sm:pt-20 sm:pb-24"
     >
       {/* Header positioned over Hero */}
       <HeaderAndMenu />
@@ -246,7 +246,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
         />
       </div>
 
-      {/* Foreground Hero Content */}
+      {/* Foreground Hero Content — Vertically & Horizontally Centered */}
       <div
         ref={headlineWrapRef}
         className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-col items-center px-5 sm:px-[30px] will-change-transform"
@@ -254,7 +254,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
         {/* Yellow 6-lobe review badge overlapping pizza slice & headline */}
         <div
           ref={badgeRef}
-          className="relative mb-2 sm:mb-3 flex h-[156px] w-[156px] sm:h-[172px] sm:w-[172px] items-center justify-center will-change-transform"
+          className="relative mb-2 sm:mb-3 flex h-[148px] w-[148px] sm:h-[164px] sm:w-[164px] lg:h-[172px] lg:w-[172px] items-center justify-center will-change-transform"
         >
           <Image
             src="/svg/hero-badge-scallop.svg"
@@ -295,7 +295,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
           <div
             ref={iconLeftRef}
             aria-hidden="true"
-            className="pointer-events-none absolute -top-12 left-0 sm:left-6 lg:left-20 -rotate-12 will-change-transform"
+            className="pointer-events-none absolute -top-10 sm:-top-12 left-1 sm:left-8 lg:left-20 -rotate-12 will-change-transform"
           >
             <Image
               src="/svg/hero-icon-chef-hat.svg"
@@ -303,7 +303,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
               width={90}
               height={84}
               unoptimized
-              className="h-[58px] w-auto sm:h-[76px] lg:h-[86px]"
+              className="h-[62px] w-auto sm:h-[78px] lg:h-[86px]"
             />
           </div>
 
@@ -311,7 +311,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
           <div
             ref={iconRightRef}
             aria-hidden="true"
-            className="pointer-events-none absolute -top-12 right-0 sm:right-6 lg:right-20 rotate-12 will-change-transform"
+            className="pointer-events-none absolute -top-10 sm:-top-12 right-1 sm:right-8 lg:right-20 rotate-12 will-change-transform"
           >
             <Image
               src="/svg/hero-icon-burger.svg"
@@ -319,11 +319,11 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
               width={61}
               height={62}
               unoptimized
-              className="h-[54px] w-auto sm:h-[68px] lg:h-[76px]"
+              className="h-[58px] w-auto sm:h-[70px] lg:h-[76px]"
             />
           </div>
 
-          <h1 className="font-display hero-display-features flex flex-col items-center text-center uppercase leading-[1.06] text-[#ffefcb] text-[clamp(56px,15.5vw,140px)] sm:text-[clamp(76px,10.2vw,140px)]">
+          <h1 className="font-display hero-display-features flex flex-col items-center text-center uppercase leading-[1.06] text-[#ffefcb] text-[clamp(62px,14.5vw,140px)] sm:text-[clamp(92px,11vw,140px)] lg:text-[clamp(112px,9.8vw,140px)]">
             {/* Line 1 */}
             <span className="block overflow-hidden pb-[0.04em]">
               {["EVERY", "BITE"].map((w, idx) => (
@@ -346,7 +346,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
             <div
               ref={underlineRef}
               aria-hidden="true"
-              className="my-1 sm:my-1.5 flex w-[269px] sm:w-[340px] lg:w-[616px] justify-center"
+              className="my-1 sm:my-1.5 flex w-[280px] sm:w-[420px] lg:w-[616px] justify-center"
             >
               <Image
                 src="/svg/hero-underline.svg"
@@ -354,7 +354,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
                 width={610}
                 height={13}
                 unoptimized
-                className="h-[7px] w-full sm:h-[9px] lg:h-[14px]"
+                className="h-[8px] w-full sm:h-[11px] lg:h-[14px]"
               />
             </div>
 
@@ -382,12 +382,12 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
       {/* Bottom Corner Labels */}
       <div
         ref={cornersRef}
-        className="relative z-10 mx-auto mt-6 flex w-full max-w-[1380px] flex-col items-center justify-between gap-2 px-5 sm:mt-0 sm:px-[30px] lg:absolute lg:bottom-24 lg:left-1/2 lg:-translate-x-1/2 lg:flex-row"
+        className="absolute bottom-12 sm:bottom-16 lg:bottom-20 left-1/2 -translate-x-1/2 z-10 mx-auto flex w-full max-w-[1380px] flex-col items-center justify-between gap-1.5 px-5 sm:flex-row sm:px-[30px]"
       >
-        <p className="text-[18px] sm:text-[20px] font-normal text-[#ffefcb]">
+        <p className="text-[16px] sm:text-[18px] lg:text-[20px] font-normal text-[#ffefcb]">
           Serving Since 1996
         </p>
-        <p className="text-[18px] sm:text-[20px] font-normal text-[#ffefcb]">
+        <p className="text-[16px] sm:text-[18px] lg:text-[20px] font-normal text-[#ffefcb]">
           30% Off Reservations
         </p>
       </div>
