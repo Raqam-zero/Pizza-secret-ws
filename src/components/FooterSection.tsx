@@ -20,6 +20,7 @@ export function FooterSection() {
   const footerRef = useRef<HTMLElement | null>(null);
   const wordmarkWrapRef = useRef<HTMLDivElement | null>(null);
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
+  const bottomBarRef = useRef<HTMLDivElement | null>(null);
   const [email, setEmail] = useState("");
   const [newsMsg, setNewsMsg] = useState<string | null>(null);
 
@@ -63,6 +64,26 @@ export function FooterSection() {
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: wordmarkWrapRef.current,
+              start: "top 98%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (bottomBarRef.current) {
+        gsap.fromTo(
+          bottomBarRef.current,
+          reduced ? { opacity: 0 } : { yPercent: 100, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: reduced ? 0.3 : 0.75,
+            delay: reduced ? 0 : 1.6,
+            ease: "expo.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: wordmarkWrapRef.current ?? footer,
               start: "top 98%",
               once: true,
             },
@@ -221,15 +242,24 @@ export function FooterSection() {
       </div>
 
       {/* Bottom Translucent Deep-Green Copyright Bar Overlapping Wordmark Base */}
-      <div className="relative z-20 flex min-h-[72px] sm:min-h-[60px] w-full items-center bg-[#005416]/88 backdrop-blur-[2px]">
+      <div
+        ref={bottomBarRef}
+        className="relative z-20 flex min-h-[72px] sm:min-h-[60px] w-full items-center bg-[#005416]/88 backdrop-blur-[2px] will-change-transform"
+      >
         <div className="mx-auto flex w-full max-w-[1380px] flex-col items-center justify-between gap-2 px-5 py-3 text-[15px] sm:flex-row sm:px-[30px] sm:text-[16px] text-white">
           <p>© Umami - 2027</p>
           <div className="flex items-center gap-3">
-            <Link href="#footer" className="hover:underline">
+            <Link
+              href="#footer"
+              className="transition-colors duration-[400ms] ease-[cubic-bezier(0.44,0,0.56,1)] hover:text-[#dc1425]"
+            >
               Privacy policy
             </Link>
             <span aria-hidden="true">•</span>
-            <Link href="#footer" className="hover:underline">
+            <Link
+              href="#footer"
+              className="transition-colors duration-[400ms] ease-[cubic-bezier(0.44,0,0.56,1)] hover:text-[#dc1425]"
+            >
               Terms &amp; Conditions
             </Link>
           </div>
