@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nunito, Ranchers } from "next/font/google";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 const ranchers = Ranchers({
@@ -31,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${ranchers.variable} ${nunito.variable}`}>
       <body className="bg-[var(--color-bg-light)] text-[var(--color-ink)] font-sans antialiased overflow-x-clip">
+        <SmoothScroll />
         {children}
       </body>
     </html>
