@@ -221,14 +221,14 @@ export function FooterSection() {
         </div>
       </div>
 
-      {/* Giant UMAMI Wordmark Rising from Mask, Bottom Slightly Cropped */}
+      {/* Giant UMAMI Wordmark Rising from Mask (Full, Uncropped) */}
       <div
         ref={wordmarkWrapRef}
-        className="mx-auto mt-12 sm:mt-16 max-w-[1380px] overflow-hidden px-5 sm:px-[30px]"
+        className="mx-auto mt-12 sm:mt-16 max-w-[1380px] overflow-hidden px-5 pb-6 sm:px-[30px] sm:pb-8"
       >
         <div
           ref={wordmarkRef}
-          className="mx-auto -mb-[24px] sm:-mb-[36px] lg:-mb-[48px] flex w-full max-w-[960px] justify-center will-change-transform"
+          className="mx-auto flex w-full max-w-[960px] justify-center will-change-transform"
         >
           <Image
             src="/svg/footer-wordmark.svg"
@@ -241,10 +241,10 @@ export function FooterSection() {
         </div>
       </div>
 
-      {/* Bottom Translucent Deep-Green Copyright Bar Overlapping Wordmark Base */}
+      {/* Bottom Translucent Deep-Green Copyright Bar (Absolute Overlay, Zero Flow Space) */}
       <div
         ref={bottomBarRef}
-        className="relative z-20 flex min-h-[72px] sm:min-h-[60px] w-full items-center bg-[#005416]/88 backdrop-blur-[2px] will-change-transform"
+        className="pointer-events-auto absolute bottom-0 left-0 right-0 z-20 flex min-h-[72px] sm:min-h-[60px] w-full items-center bg-[#005416]/88 backdrop-blur-[2px] will-change-transform"
       >
         <div className="mx-auto flex w-full max-w-[1380px] flex-col items-center justify-between gap-2 px-5 py-3 text-[15px] sm:flex-row sm:px-[30px] sm:text-[16px] text-white">
           <p>© Umami - 2027</p>
