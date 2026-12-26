@@ -1,31 +1,46 @@
-import { Header } from "@/components/sections/Header";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { MenuSection } from "@/components/sections/MenuSection";
-import { DishesSection } from "@/components/sections/DishesSection";
-import { TestimonialSection } from "@/components/sections/TestimonialSection";
-import { GallerySection } from "@/components/sections/GallerySection";
-import { EventSection } from "@/components/sections/EventSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { TickerSection } from "@/components/sections/TickerSection";
-import { Footer } from "@/components/sections/Footer";
+import { ScallopDivider } from "@/components/ScallopDivider";
+import { HeroSection } from "@/components/HeroSection";
+import { IntroSection } from "@/components/IntroSection";
+import { SignatureSection } from "@/components/SignatureSection";
+import { DishesSection } from "@/components/DishesSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { GallerySection } from "@/components/GallerySection";
+import { EventsSection } from "@/components/EventsSection";
+import { ReservationSection } from "@/components/ReservationSection";
+import { MarqueeBand } from "@/components/MarqueeBand";
+import { FooterSection } from "@/components/FooterSection";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#e2e2e2]">
-      <Header />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <MenuSection />
-        <DishesSection />
-        <TestimonialSection />
-        <GallerySection />
-        <EventSection />
-        <ContactSection />
-        <TickerSection />
-      </main>
-      <Footer />
-    </div>
+    <main className="relative w-full overflow-x-clip">
+      <HeroSection bottomDivider={<ScallopDivider position="bottom" />} />
+
+      <IntroSection />
+
+      <SignatureSection
+        topDivider={<ScallopDivider position="top" />}
+        bottomDivider={<ScallopDivider position="bottom" />}
+      />
+
+      <DishesSection />
+
+      <TestimonialsSection
+        topDivider={<ScallopDivider position="top" />}
+        bottomDivider={<ScallopDivider position="bottom" />}
+      />
+
+      <GallerySection />
+
+      <EventsSection
+        topDivider={<ScallopDivider position="top" />}
+        bottomDivider={<ScallopDivider position="bottom" />}
+      />
+
+      <ReservationSection />
+
+      <MarqueeBand />
+
+      <FooterSection />
+    </main>
   );
 }
