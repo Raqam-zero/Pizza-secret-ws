@@ -94,7 +94,7 @@ export function EventsSection({
                   {ev.description}
                 </p>
                 <div className="mt-5">
-                  <PillButton href="#reservation" variant="dark">
+                  <PillButton href="/event" variant="dark">
                     Read More
                   </PillButton>
                 </div>

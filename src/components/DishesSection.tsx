@@ -106,7 +106,7 @@ export function DishesSection() {
                 </div>
 
                 <div className="mt-6">
-                  <PillButton href="#reservation" variant="dark">
+                  <PillButton href="/reservation" variant="dark">
                     Try today
                   </PillButton>
                 </div>

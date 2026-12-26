@@ -7,7 +7,12 @@ import gsap from "gsap";
 import { MENU_LINKS } from "@/data/homepage";
 import { PillButton } from "./PillButton";
 
-export function HeaderAndMenu() {
+interface HeaderAndMenuProps {
+  variant?: "light" | "dark";
+}
+
+export function HeaderAndMenu({ variant = "light" }: HeaderAndMenuProps) {
+  const isDark = variant === "dark";
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -214,7 +219,9 @@ export function HeaderAndMenu() {
             aria-label="Open navigation menu"
             aria-expanded={isVisible}
             aria-controls="umami-menu-overlay"
-            className="group flex items-center gap-2.5 sm:gap-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className={`group flex items-center gap-2.5 sm:gap-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 ${
+              isDark ? "focus-visible:outline-[#111111]" : "focus-visible:outline-white"
+            }`}
           >
             <span className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#dc1425] transition-transform duration-300 group-hover:scale-105">
               <span className="flex flex-col gap-[5px]" aria-hidden="true">
@@ -223,19 +230,23 @@ export function HeaderAndMenu() {
                 <span className="block h-[2px] w-5 rounded-full bg-white" />
               </span>
             </span>
-            <span className="text-[14px] sm:text-[16px] font-semibold uppercase tracking-wide text-white">
+            <span
+              className={`text-[14px] sm:text-[16px] font-semibold uppercase tracking-wide ${
+                isDark ? "text-[#111111]" : "text-white"
+              }`}
+            >
               MENU
             </span>
           </button>
 
           {/* Center: UMAMI Logo */}
           <Link
-            href="#hero"
+            href="/"
             aria-label="UMAMI Home"
             className="shrink-0 transition-opacity hover:opacity-90"
           >
             <Image
-              src="/svg/logo-header.svg"
+              src={isDark ? "/svg/logo-header-dark.svg" : "/svg/logo-header.svg"}
               alt="UMAMI"
               width={96}
               height={33}
@@ -248,8 +259,8 @@ export function HeaderAndMenu() {
           {/* Right: Book a table pill */}
           <div className="shrink-0">
             <PillButton
-              href="#reservation"
-              variant="white"
+              href="/reservation"
+              variant={isDark ? "dark" : "white"}
               size="small"
               className="!px-3.5 !py-2 !text-[13px] sm:!px-[28px] sm:!py-[14px] sm:!text-[16px]"
             >
@@ -301,7 +312,7 @@ export function HeaderAndMenu() {
             </button>
 
             <Link
-              href="#hero"
+              href="/"
               onClick={closeMenu}
               aria-label="UMAMI Home"
               className="shrink-0"
@@ -318,7 +329,7 @@ export function HeaderAndMenu() {
 
             <div className="shrink-0">
               <PillButton
-                href="#reservation"
+                href="/reservation"
                 variant="white"
                 size="small"
                 onClick={closeMenu}

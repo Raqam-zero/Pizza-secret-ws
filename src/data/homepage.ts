@@ -57,12 +57,12 @@ export interface EventItem {
 }
 
 export const MENU_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Menu", href: "#signature" },
-  { label: "Event", href: "#events" },
-  { label: "Reservation", href: "#reservation" },
-  { label: "Contact", href: "#footer" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Menu", href: "/menu" },
+  { label: "Event", href: "/event" },
+  { label: "Reservation", href: "/reservation" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const INTRO_OVALS = [
@@ -339,11 +339,11 @@ export const EVENTS: EventItem[] = [
 ];
 
 export const FOOTER_COMPANY_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "About us", href: "#about" },
-  { label: "Menu", href: "#signature" },
-  { label: "Event", href: "#events" },
-  { label: "Contact Us", href: "#reservation" },
+  { label: "Home", href: "/" },
+  { label: "About us", href: "/about" },
+  { label: "Menu", href: "/menu" },
+  { label: "Event", href: "/event" },
+  { label: "Contact Us", href: "/contact" },
 ] as const;
 
 export const FOOTER_HOURS = [

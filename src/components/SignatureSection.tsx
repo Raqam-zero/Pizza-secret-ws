@@ -111,7 +111,7 @@ export function SignatureSection({
             </div>
 
             <div className="mt-7">
-              <PillButton href="#reservation" variant="dark" fullWidth>
+              <PillButton href="/reservation" variant="dark" fullWidth>
                 Reserve a Table
               </PillButton>
             </div>

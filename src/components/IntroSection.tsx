@@ -251,7 +251,7 @@ export function IntroSection() {
 
         {/* About us CTA */}
         <div data-intro-fade className="mt-8">
-          <PillButton href="#signature" variant="dark">
+          <PillButton href="/about" variant="dark">
             About us
           </PillButton>
         </div>

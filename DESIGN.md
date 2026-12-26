@@ -339,3 +339,121 @@ All **49 homepage-only assets** were downloaded directly from the reference site
 ## 7. Phase 1 Workspace Note
 
 The workspace `/home/antigravity` currently contains no pre-existing Next.js app (`package.json` is not present yet). Per Phase 1 instructions, no app code has been written yet — only `DESIGN.md` and the 49 downloaded homepage assets under `public/`. At the start of Phase 2, we will scaffold Next.js (App Router + TypeScript + Tailwind CSS + GSAP) in `/home/antigravity` while preserving `DESIGN.md` and `public/`.
+
+
+---
+
+## 8. Inner Pages (`/about`, `/menu`, `/reservation`, `/event`, `/contact`) — Measured Spacing, Motion & Asset Tables
+
+> Measured from live reference via Headless Chrome CDP (`getBoundingClientRect()` + `getComputedStyle()`) at `1440×900`, `768×1024`, and `390×844` plus production JS bundles.
+
+### 8.1 Page-by-Page Measured Spacing Tables (`1440×900` Desktop Reference)
+
+#### `/about` (Total desktop height: `7,074px`, tablet: `9,731px`, mobile: `8,640px`)
+
+| Section / Element | Measured Reference (`1440px`) |
+| :--- | :--- |
+| **Hero** | `height: 671px`, `ABOUT US` `140px / 151.2px` Ranchers `#fff4e6` centered at `y: 270px`; bottom `#e2e2e2` scallop |
+| **Our Story** | Asymmetric 2-col: Left pill `Our Story` (`x: 99px, y: 822px`, `border: 1px solid #dc1425`, `rounded-full`); Right block (`x: 613px, w: 760px`): headline `y: 811px` (`64px/74.24px`), inline pill `86×69px` (`y: 816px`), paragraph `y: 992px` (`gap: 25px`), signature `y: 1158px` (`165×48px`), hairline, `DANIEL CARTER` `y: 1247px`, `Founder & CEO` `y: 1292px` |
+| **Two Duo Photos** | `y: 1382px`, 2 equal rounded (`28px`) photos `647×627px` (`x: 53px` & `x: 725px`, `gap: 25px`) |
+| **Why Guests Choose Our Table** | Deep green `#005416` (`y ≈ 2150–3000px`) with top/bottom `#e2e2e2` scallops. Top row: white `64px` headline left (`y: 2289px`) + `Reserve a Table` pill right (`y: 2354px`). 3 white cards (`rounded-[28px]`, `y: 2500px`, `gap: 24px`, `padding: 40px 32px`), each with `126×132px` red scalloped badge + `55×55px` white icon, `24px` title, `20px` description |
+| **Meet the People Behind the Experience** | Light `#e2e2e2`, centered `64px` headline (`y: 3127px`). 3 columns (`gap: 24px`): oval portrait `424×496px` (`border-radius: 100%`, `border: 2px solid #dc1425`, `y: 3335px`), script signature `y: 3855px` (`h: 40px`), hairline `y: 3915px`, `32px` name `y: 3938px`, `20px` role `y: 3983px` |
+| **Make a Reservation Banner** | Full-width photo (`y: 4153px`, `height: 900px`), dark overlay, centered white `64px` `MAKE A RESERVATION` (`y: 4767px`) + red `Book Now →` pill (`y: 4878px`, `gap: 37px`) |
+| **FAQ** | Light `#e2e2e2`: Left tall rounded photo `647×809px` (`rounded-[36px]`, `x: 53px, y: 5193px`); Right (`x: 745px, w: 627px`): `EVERYTHING YOU / NEED TO KNOW` (`y: 5223px`), 5 bordered accordion rows (`rounded-[12px]`, `border: 1px solid #111111`, `padding: 24px`, `gap: 16px` between rows, `y: 5403px+`) |
+
+#### `/menu` (Total desktop height: `2,741px`, tablet: `4,721px`, mobile: `5,173px`)
+
+| Section / Element | Measured Reference (`1440px`) |
+| :--- | :--- |
+| **Header** | Dark variant (`MENU` `#111111`, dark `UMAMI` logo, `Dark Border` `Book a table →` pill) |
+| **Headline** | Centered `64px/74.24px` Ranchers `#111111` `CRAFTED DISHES FOR / EVERY CRAVING` (`padding-top: 160px`) |
+| **Category Filter Pills** | Centered row (`gap: 12px`, `mt: 40px`): `Main Course`, `Starters`, `Seafood`, `Grill & BBQ`, `Pasta & Pizza`, `Desserts`. Active = `#dc1425` bg + `#ffffff` text + `1px solid #111111` + `2px 2px 0 #111111` shadow; Inactive = `transparent` + `1px solid #414141` + `#111111` text |
+| **2-Column Dish Grid** | `max-width: 1380px`, `grid-cols-2`, `gap: 24px`, `mt: 56px`. Card: `#ffffff`, `rounded-[24px]`, `padding: 20px`, `gap: 24px`. Left photo `310×334px` (`rounded-[20px]`), red scalloped badge `84×84px` (`top: 16px, left: 16px`). Right body: `24px` title, `20px` description, `1px` `#dc1425` hairline, `24px` `#dc1425` price, `Grab yours →` `Dark Border` pill |
+
+#### `/reservation` (Total desktop height: `2,275px`, tablet: `2,624px`, mobile: `2,629px`)
+
+| Section / Element | Measured Reference (`1440px`) |
+| :--- | :--- |
+| **Header** | Dark variant on `#e2e2e2` |
+| **Headline** | Centered `80px/86.4px` Ranchers `#111111` `RESERVE YOUR / SEAT TODAY` (`padding-top: 160px`, `mb: 60px`) |
+| **Split Layout** | `max-width: 1380px`, `gap: 0`: Left photo `660×798px` (`rounded-[28px]`) with overlapping red card (`bg-[#dc1425]`, `rounded-[24px]`, `padding: 28px`, `bottom: 24px, left: 24px`, `width: 264px`): `WELCOME OFFER` (`16px`), `30% Off` (`80px` Ranchers), `Your fast online reservation` (`16px`). Right white form card (`rounded-[28px]`, `padding: 40px`): `BOOK YOUR TABLE` (`40px` Ranchers) + 5 fields + full-width `RESERVE A TABLE →` |
+
+#### `/event` (Total desktop height: `3,618px`, tablet: `4,158px`, mobile: `4,074px`)
+
+| Section / Element | Measured Reference (`1440px`) |
+| :--- | :--- |
+| **Hero** | `height: 671px`, `OUR EVENTS` `140px / 151.2px` Ranchers `#fff4e6` centered at `y: 270px`; bottom `#e2e2e2` scallop |
+| **Headline** | Centered `64px/74.24px` Ranchers `#111111` `ACOUSTIC EVENINGS / OVER DINNER` (`y: 811px`) |
+| **2×2 Event Grid** | `max-width: 1380px`, `grid-cols-2`, `gap: 24px`, `y: 1016px`. Each white card (`rounded-[24px]`, `padding: 20px`): top photo `618×417px` (`rounded-[24px]`) with overlapping red date badge (`bg-[#dc1425]`, `rounded-[16px]`, `w: 98px, h: 98px`, `bottom: 16px, left: 16px`): `05` (`48px` Ranchers white) + `January` (`16px` Nunito white). Below photo: `48px` title, `20px` description, `READ MORE →` `Dark Border` pill |
+
+#### `/contact` (Total desktop height: `4,515px`, tablet: `3,684px`, mobile: `3,940px`)
+
+| Section / Element | Measured Reference (`1440px`) |
+| :--- | :--- |
+| **Hero** | `height: 671px`, `CONTACT US` `140px / 151.2px` Ranchers `#fff4e6` centered at `y: 270px`; bottom `#e2e2e2` scallop |
+| **Step Into Premium Experience** | Centered `80px/86.4px` Ranchers `#111111` (`y: 811px`), paragraph `max-w: 616px` (`y: 1016px`), 2×2 opening-hours grid (`max-w: 648px`, hairline borders `1px solid #c6c6c6`, `padding: 12px 20px`, `y: 1107px`) |
+| **3-Photo Trio** | Left tilted (`-10deg`, `492×560px`, `rounded-[24px]`), Center upright (`557×613px`, `rounded-[32px]`), Right tilted (`+10deg`, `492×560px`, `rounded-[24px]`), `overflow-x: clip` |
+| **Reserve + 3 Contact Cards** | Dark photo background (`contact-reserve-bg.jpg`) with top/bottom `#e2e2e2` scallops, white `80px` `RESERVE YOUR / SEAT TODAY`, centered white form card (`max-w: 680px`, `rounded-[28px]`, `padding: 40px`), then 3 white contact cards (`rounded-[28px]`, `padding: 36px 24px`, `gap: 24px`) with `107×112px` red scalloped badge + `44×44px` icon, `20px` label (`#414141`), `32px` Ranchers value (`#111111`, hover `#dc1425`) |
+
+---
+
+### 8.2 Inner Pages Motion Table
+
+| Page / Element | Trigger | Initial State | Final State | Duration / Delay / Stagger | Easing |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Route Page Transition (`template.tsx`)** | Every route navigation | Grey `#e2e2e2` overlay covering screen + cream/dark page headline masked at `yPercent: 110` | Headline rises (`0.45s`), overlay wipes away (`0.5s`) revealing Hero/page | `0.85s` total | `expo.inOut` / `power4.out` |
+| **Inner Heroes (`/about`, `/event`, `/contact`)** | Load | BG `scale: 1.3`; headline `yPercent: 112, rotate: 2.5deg` | BG `scale: 1.12` (+ scrubbed parallax `yPercent: 12`); headline `yPercent: 0, rotate: 0` | BG `3s`, Headline `0.95s` (`delay: 0.2s`, `stagger: 0.06s`) | `expo.out` / `power4.out` |
+| **`/about` Duo Photos & Why Choose Cards** | Scroll `top 85%` (once) | Duo: `opacity: 0, scale: 0.94, y: 40`; Cards: `opacity: 0, y: 40` | `opacity: 1, scale: 1, y: 0` | `1.1s`, stagger `0.12s` | `expo.out` |
+| **`/about` Team Portraits** | Hover | `scale: 1` inside oval | `scale: 1.08` inside `overflow-hidden` oval | `0.5s` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| **`/about` FAQ Accordion** | Click (one open at a time) | `grid-template-rows: 0fr`, `opacity: 0`, chevron `0deg` | `grid-template-rows: 1fr`, `opacity: 1`, chevron `180deg` | `0.42s` (matches Framer spring `stiffness: 400, damping: 55`) | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| **`/menu` Category Filter** | Tab click | Outgoing cards `opacity: 0, scale: 0.96, y: 12` | Incoming cards `opacity: 1, scale: 1, y: 0` + smooth container height | Out `0.18s`, In `0.45s`, stagger `0.06s` | `power3.out` |
+| **`/reservation` Photo + Offer Card** | Load / Scroll | Photo `opacity: 0, x: -60`; Offer card `opacity: 0, scale: 0.85, y: 30` | `opacity: 1, x: 0, scale: 1, y: 0` | Photo `1.2s`, Offer `0.9s` (`delay: 0.3s`) | `expo.out` / `back.out(1.4)` |
+| **`/contact` Trio Photos** | Scroll `top 85%` (once) + Scrub | Left `x: -60, rotate: -10, opacity: 0`; Center `y: 60, scale: 0.8, opacity: 0`; Right `x: 60, rotate: 10, opacity: 0` | Left `x: 0, rotate: -10`; Center `y: 0, scale: 1`; Right `x: 0, rotate: 10` (+ differential scroll scrub) | `1.2s` | `expo.out` |
+| **`/contact` Contact Cards** | Scroll `top 85%` (once) + Hover | `opacity: 0, scale: 0.7, y: 40`; value `#111111` | `opacity: 1, scale: 1, y: 0`; value `#dc1425` on hover | `1.1s`, stagger `0.15s` | `expo.out` |
+
+---
+
+### 8.3 Inner Pages Downloaded Asset Table (`public/`)
+
+| File Path | Intrinsic Dimensions | Page | Role |
+| :--- | :---: | :--- | :--- |
+| `public/svg/logo-header-dark.svg` | `96×33` | `/menu`, `/reservation` | Dark UMAMI logo on `#e2e2e2` |
+| `public/images/about-hero.jpg` | `4096×2736` | `/about` | Hero background |
+| `public/images/about-story-inline.png` | `320×256` | `/about` | Inline burger pill |
+| `public/svg/sig-daniel.svg` | `165×48` | `/about` | Daniel Carter signature |
+| `public/images/about-duo-pizza.png` | `648×628` | `/about` | Duo left pizza photo |
+| `public/images/about-duo-hotdog.png` | `648×628` | `/about` | Duo right hotdog photo |
+| `public/svg/badge-red-scallop.svg` | `126×132` | `/about` | Red 12-lobe badge |
+| `public/svg/icon-why-craft.svg` | `56×56` | `/about` | Chef hat icon |
+| `public/svg/icon-why-atmosphere.svg` | `56×56` | `/about` | Cloche table icon |
+| `public/svg/icon-why-ingredients.svg` | `56×56` | `/about` | Wheat stalks icon |
+| `public/images/team-olivia.png` | `1696×1984` | `/about` | Olivia Bennett portrait |
+| `public/images/team-sophia.jpg` | `424×636` (display) | `/about` | Sophia Carter portrait |
+| `public/images/team-ethan.jpg` | `2731×4096` | `/about` | Ethan Walker portrait |
+| `public/svg/sig-olivia.svg` | `165×40` | `/about` | Olivia Bennett signature |
+| `public/svg/sig-ethan-under-sophia.svg` | `147×40` | `/about` | Ethan signature (under Sophia in ref) |
+| `public/svg/sig-sophia-under-ethan.svg` | `134×40` | `/about` | Sophia signature (under Ethan in ref) |
+| `public/svg/about-team-hairline.svg` | `348×1` | `/about` | Hairline divider |
+| `public/images/about-banner-reserve.jpg` | `4096×2731` | `/about` | Make a Reservation banner photo |
+| `public/images/about-faq-burger.png` | `652×790` | `/about` | FAQ left photo |
+| `public/svg/menu-badge-red-scallop.svg` | `84×84` | `/menu` | Red scalloped badge on menu cards |
+| `public/images/menu-margherita-pizza.png` | `600×390` | `/menu` | Woodfire Margherita Pizza |
+| `public/images/menu-seafood-platter.png` | `600×390` | `/menu` | Signature Seafood Platter |
+| `public/images/menu-spicy-chicken-burger.png` | `600×390` | `/menu` | Spicy Chicken Burger |
+| `public/images/menu-calamari-rings.png` | `600×390` | `/menu` | Crispy Calamari Rings |
+| `public/images/menu-flame-steak.png` | `600×390` | `/menu` | Flame Grilled Steak |
+| `public/images/menu-truffle-pasta.png` | `600×390` | `/menu` | Truffle Mushroom Pasta |
+| `public/images/reservation-page-sandwich.png` | `660×841` | `/reservation` | Woman in red eating sandwich |
+| `public/images/event-hero-pizza.jpg` | `4096×2731` | `/event` | Top-down pizza hero |
+| `public/images/event-page-01-jazz.png` | `2464×1680` | `/event` | Event 1 photo |
+| `public/images/event-page-02-recipes.png` | `2464×1680` | `/event` | Event 2 photo |
+| `public/images/event-page-04-specials.png` | `2464×1680` | `/event` | Event 4 photo |
+| `public/images/contact-hero-burger.jpg` | `4000×4000` | `/contact` | Woman biting burger hero |
+| `public/images/contact-trio-left.png` | `1648×1980` | `/contact` | Trio left tilted photo |
+| `public/images/contact-trio-center.png` | `560×617` | `/contact` | Trio center upright photo |
+| `public/images/contact-trio-right.png` | `824×990` | `/contact` | Trio right tilted photo |
+| `public/images/contact-reserve-bg.jpg` | `5472×3648` | `/contact` | Dark reserve/contact background |
+| `public/svg/contact-badge-red-scallop.svg` | `107×112` | `/contact` | Red scalloped badge |
+| `public/svg/icon-contact-email.svg` | `44×44` | `/contact` | Paper plane icon |
+| `public/svg/icon-contact-phone.svg` | `44×44` | `/contact` | Phone icon |
+| `public/svg/icon-contact-address.svg` | `44×44` | `/contact` | Map pin icon |

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -15,6 +16,7 @@ import { PillButton } from "./PillButton";
 gsap.registerPlugin(ScrollTrigger);
 
 export function FooterSection() {
+  const pathname = usePathname();
   const footerRef = useRef<HTMLElement | null>(null);
   const wordmarkWrapRef = useRef<HTMLDivElement | null>(null);
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
@@ -96,16 +98,22 @@ export function FooterSection() {
             COMPANY
           </h4>
           <ul className="mt-4 flex flex-col gap-2.5">
-            {FOOTER_COMPANY_LINKS.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className="text-[18px] sm:text-[20px] font-normal text-[#c0c0c0] transition-colors duration-[400ms] ease-[cubic-bezier(0.44,0,0.56,1)] hover:text-[#dc1425]"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {FOOTER_COMPANY_LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`text-[18px] sm:text-[20px] font-normal transition-colors duration-[400ms] ease-[cubic-bezier(0.44,0,0.56,1)] hover:text-[#dc1425] ${
+                      isActive ? "text-[#dc1425]" : "text-[#c0c0c0]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
