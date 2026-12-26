@@ -323,7 +323,10 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
             />
           </div>
 
-          <h1 className="font-display hero-display-features flex flex-col items-center text-center uppercase leading-[1.06] text-[#ffefcb] text-[clamp(62px,14.5vw,140px)] sm:text-[clamp(92px,11vw,140px)] lg:text-[clamp(112px,9.8vw,140px)]">
+          <h1
+            className="font-display hero-display-features flex flex-col items-center text-center uppercase leading-[1.06] text-[#ffefcb]"
+            style={{ fontSize: "clamp(64px, 10.2vw, 140px)" }}
+          >
             {/* Line 1 */}
             <span className="block overflow-hidden pb-[0.04em]">
               {["EVERY", "BITE"].map((w, idx) => (
@@ -382,7 +385,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
       {/* Bottom Corner Labels */}
       <div
         ref={cornersRef}
-        className="absolute bottom-12 sm:bottom-16 lg:bottom-20 left-1/2 -translate-x-1/2 z-10 mx-auto flex w-full max-w-[1380px] flex-col items-center justify-between gap-1.5 px-5 sm:flex-row sm:px-[30px]"
+        className="absolute inset-x-0 bottom-12 sm:bottom-16 lg:bottom-20 z-10 mx-auto flex w-full max-w-[1380px] flex-col items-center justify-between gap-1.5 px-5 sm:flex-row sm:px-[30px]"
       >
         <p className="text-[16px] sm:text-[18px] lg:text-[20px] font-normal text-[#ffefcb]">
           Serving Since 1996
