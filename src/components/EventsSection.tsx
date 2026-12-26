@@ -71,11 +71,11 @@ export function EventsSection({
             <article
               key={ev.id}
               data-event-card
-              className="group flex flex-col overflow-hidden rounded-[20px] lg:rounded-[24px] bg-white lg:flex-row lg:items-stretch"
+              className="group flex flex-col overflow-hidden rounded-[20px] lg:h-[348px] lg:rounded-[24px] bg-white lg:flex-row lg:items-stretch"
             >
               {/* Left (desktop) / Top strip (mobile): Yellow Date Block */}
               <div className="p-4 pb-0 lg:p-5 lg:pr-0 shrink-0">
-                <div className="flex h-[132px] w-full flex-col items-center justify-center rounded-[20px] lg:h-full lg:min-h-[296px] lg:w-[290px] xl:w-[310px] lg:rounded-[28px] bg-[#ffdf77] px-6 py-4 text-center">
+                <div className="flex h-[132px] w-full flex-col items-center justify-center rounded-[20px] lg:h-full lg:w-[290px] xl:w-[310px] lg:rounded-[28px] bg-[#ffdf77] px-6 py-4 text-center">
                   <span className="font-display text-[56px] sm:text-[80px] lg:text-[124px] leading-[0.95] text-[#111111]">
                     {ev.day}
                   </span>
@@ -86,14 +86,14 @@ export function EventsSection({
               </div>
 
               {/* Middle: Title, Description, Read More pill */}
-              <div className="flex flex-1 flex-col items-start justify-center px-5 py-6 sm:px-8 lg:px-10 lg:py-8">
-                <h3 className="font-display text-[32px] sm:text-[40px] lg:text-[46px] uppercase leading-[1.14] tracking-[0.02em] text-[#111111]">
+              <div className="flex flex-1 flex-col items-start justify-center px-5 py-6 sm:px-8 lg:px-10 lg:py-6">
+                <h3 className="font-display text-[32px] sm:text-[38px] lg:text-[42px] xl:text-[44px] uppercase leading-[1.12] tracking-[0.02em] text-[#111111]">
                   {ev.title}
                 </h3>
-                <p className="mt-4 max-w-[460px] text-[18px] sm:text-[20px] font-normal leading-[1.48] text-[#414141]">
+                <p className="mt-3 max-w-[460px] text-[18px] sm:text-[19px] font-normal leading-[1.45] text-[#414141]">
                   {ev.description}
                 </p>
-                <div className="mt-6">
+                <div className="mt-5">
                   <PillButton href="#reservation" variant="dark">
                     Read More
                   </PillButton>
@@ -101,7 +101,7 @@ export function EventsSection({
               </div>
 
               {/* Right (desktop arched) / Bottom (mobile): Event Photo */}
-              <div className="relative h-[240px] sm:h-[300px] w-full shrink-0 overflow-hidden lg:h-auto lg:w-[380px] xl:w-[460px] lg:rounded-l-[999px] bg-neutral-200">
+              <div className="relative h-[240px] sm:h-[300px] w-full shrink-0 overflow-hidden lg:h-full lg:w-[380px] xl:w-[460px] lg:rounded-l-[999px] bg-neutral-200">
                 <Image
                   src={ev.image}
                   alt={ev.alt}

@@ -202,6 +202,14 @@ body {
   -webkit-mask-size: cover;
 }
 
+/* Hide native cursor on desktop inside draggable gallery */
+@media (min-width: 1024px) {
+  .gallery-hide-cursor,
+  .gallery-hide-cursor * {
+    cursor: none !important;
+  }
+}
+
 /* Reduced motion: disable continuous loops, marquee, and transforms */
 @media (prefers-reduced-motion: reduce) {
   .animate-intro-ticker,

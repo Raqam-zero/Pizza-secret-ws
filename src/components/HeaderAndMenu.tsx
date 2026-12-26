@@ -205,7 +205,7 @@ export function HeaderAndMenu() {
   return (
     <>
       <header className="absolute left-0 right-0 top-0 z-40">
-        <div className="mx-auto flex max-w-[1380px] items-center justify-between px-4 pt-5 sm:px-[30px] sm:pt-6">
+        <div className="flex w-full items-center justify-between px-4 pt-5 sm:px-7 sm:pt-6">
           {/* Left: MENU button */}
           <button
             ref={menuBtnRef}
@@ -271,7 +271,7 @@ export function HeaderAndMenu() {
           style={{ clipPath: "inset(0% 0% 100% 0%)" }}
         >
           {/* Top Bar */}
-          <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between px-4 pt-5 sm:px-[30px] sm:pt-6">
+          <div className="flex w-full items-center justify-between px-4 pt-5 sm:px-7 sm:pt-6">
             <button
               ref={closeBtnRef}
               type="button"

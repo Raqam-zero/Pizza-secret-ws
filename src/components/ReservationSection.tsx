@@ -74,7 +74,7 @@ export function ReservationSection() {
   const inputStateClass = (hasErr: boolean) =>
     hasErr
       ? "border-[#dc1425] focus:border-[#dc1425] focus:ring-[#dc1425]/25"
-      : "border-[#d4d4d4] focus:border-[#005416] focus:ring-[#005416]/25";
+      : "border-[#d4d4d4] focus:border-[#f9a11b] focus:ring-[#ffdf77]/70";
 
   return (
     <section

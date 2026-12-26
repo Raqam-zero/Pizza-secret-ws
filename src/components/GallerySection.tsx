@@ -196,7 +196,7 @@ export function GallerySection() {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         data-gallery-strip
-        className={`relative mt-6 sm:mt-10 w-full overflow-x-clip overflow-y-visible py-16 sm:py-20 select-none touch-pan-y focus-visible:outline-2 focus-visible:outline-[#dc1425] ${
+        className={`gallery-hide-cursor relative mt-6 sm:mt-10 w-full overflow-x-clip overflow-y-visible py-16 sm:py-20 select-none touch-pan-y focus-visible:outline-2 focus-visible:outline-[#dc1425] ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >

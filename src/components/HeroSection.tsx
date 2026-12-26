@@ -215,7 +215,7 @@ export function HeroSection({ bottomDivider }: HeroSectionProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-black pb-16 pt-28 sm:pb-20 lg:h-[900px] lg:min-h-[820px]"
+      className="relative flex h-screen min-h-[640px] w-full flex-col justify-end overflow-hidden bg-black pb-14 pt-24 sm:pb-16 lg:pb-20"
     >
       {/* Header positioned over Hero */}
       <HeaderAndMenu />

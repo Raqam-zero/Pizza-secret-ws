@@ -133,16 +133,19 @@ export function FooterSection() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-[18px] sm:text-[20px] font-normal text-[#c0c0c0] transition-colors duration-[400ms] ease-[cubic-bezier(0.44,0,0.56,1)] hover:text-[#dc1425]"
+                  className="group inline-flex items-center gap-2 text-[18px] sm:text-[20px] font-normal text-[#c0c0c0] transition-colors duration-300 hover:text-white"
                 >
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">
-                    {item.label}
-                  </span>
+                  <span>{item.label}</span>
                   <span
                     aria-hidden="true"
-                    className="inline-block text-[15px] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                    className="relative inline-block h-[18px] w-[18px] overflow-hidden text-[15px] leading-[18px]"
                   >
-                    ↗
+                    <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full group-hover:-translate-y-full">
+                      ↗
+                    </span>
+                    <span className="absolute inset-0 flex -translate-x-full translate-y-full items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0">
+                      ↗
+                    </span>
                   </span>
                 </a>
               </li>
@@ -172,7 +175,7 @@ export function FooterSection() {
                 setEmail(e.target.value);
                 if (newsMsg) setNewsMsg(null);
               }}
-              className="mt-3 h-[54px] w-full rounded-[12px] border border-[#3a3a3a] bg-[#161616] px-4 text-[16px] text-white placeholder:text-[#8c8c8c] transition-colors focus:border-[#dc1425] focus:outline-none focus:ring-2 focus:ring-[#dc1425]/30"
+              className="mt-3 h-[54px] w-full rounded-[12px] border border-[#3a3a3a] bg-[#161616] px-4 text-[16px] text-white placeholder:text-[#8c8c8c] transition-colors focus:border-[#ffdf77] focus:outline-none focus:ring-2 focus:ring-[#ffdf77]/45"
             />
             {newsMsg && (
               <p className="mt-2 text-[14px] text-[#ffdf77]" role="status">
